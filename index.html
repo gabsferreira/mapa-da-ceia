@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="com-chat">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tpL90htwrMpboIv1cm2oP9BMHq/KaH3HRT3sX1jzZRs='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://mapa-da-ceia.umabraco.workers.dev wss://mapa-da-ceia.umabraco.workers.dev; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pernil ou chester? O mapa da ceia no Google</title>
 <meta name="description" content="Veja qual carne de ceia o seu estado mais buscou no Google: pernil, chester, peru, bacalhau ou tender.">
@@ -164,6 +164,100 @@ footer img{display:block;width:142px;height:auto}
 @media (max-width:374px){.acoes{gap:6px;padding-left:10px;padding-right:10px}.acoes>*{padding:0 8px;font-size:14px}}
 @media (max-width:359px){#cena{height:46vw}#col{min-height:92px;padding-top:4px}.acoes>*{padding:0 5px;font-size:13px}#nomes text{font-size:38px}.placar button{gap:5px;padding-right:4px;font-size:15px}.placar canvas,.placar .eq{width:40px;height:39px}.placar small{font-size:13.5px}}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+/* ---------- torcida e chat ---------- */
+.vivo{position:relative}
+#falta{margin-top:2px;font-size:15px;line-height:1.35;font-weight:750;letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:var(--sol)}
+#falta.ja{font-size:18px;font-weight:900}
+#torcer{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:9px;list-style:none}
+#torcer button{display:block;width:100%;min-height:50px;padding:4px 0 5px;border:3px solid var(--tinta);border-radius:13px;background:var(--c);box-shadow:0 3px 0 var(--tinta);color:var(--tinta);font-size:clamp(13px,3.75vw,15px);line-height:1.2;font-weight:900;letter-spacing:-.025em;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#torcer button[aria-pressed=true]{outline:3px solid #fff;outline-offset:-1px}
+#torcer button:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
+#torcer button:disabled{opacity:.55;cursor:default}
+#torcer small{display:block;min-height:15px;font-size:12.5px;font-weight:750;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.tq{margin-top:7px;font-size:13px;line-height:1.3;font-weight:600;color:var(--suave)}
+#ultima{display:flex;align-items:center;gap:9px;min-height:46px;margin-top:9px;padding:0 5px 0 12px;border-radius:13px;background:rgba(255,255,255,.09);font-size:14.5px;line-height:1.3;font-weight:600;text-align:left;text-decoration:none}
+#ultima span{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#ultima span b{color:var(--sol);font-weight:800}
+#ultima em{flex:none;padding:8px 12px 9px;border-radius:10px;background:#fff;color:var(--tinta);font-style:normal;font-weight:850;letter-spacing:-.015em}
+#carimbo{position:absolute;left:0;right:0;top:36%;z-index:2;font-size:clamp(44px,13.5vw,66px);line-height:1;font-weight:900;letter-spacing:-.04em;color:var(--c,#fff);text-shadow:0 0 1px var(--tinta),3px 0 var(--tinta),-3px 0 var(--tinta),0 3px var(--tinta),0 -3px var(--tinta),2px 2px var(--tinta),-2px 2px var(--tinta),2px -2px var(--tinta),-2px -2px var(--tinta),0 8px var(--tinta);transform:rotate(-6deg);visibility:hidden;pointer-events:none}
+#carimbo.on{visibility:visible;animation:bate .5s cubic-bezier(.2,1.2,.4,1)}
+@keyframes bate{0%{transform:rotate(-14deg) scale(3);opacity:0}55%{transform:rotate(-4deg) scale(.9);opacity:1}}
+#voa{position:fixed;inset:0;z-index:7;overflow:hidden;pointer-events:none}
+#voa>*{position:absolute;left:0;top:0}
+
+.chat{position:relative;display:flex;flex-direction:column;width:calc(100% - 20px);max-width:540px;height:min(520px,76vh);height:min(520px,76svh);margin:28px auto 0;border:4px solid #fff;border-radius:22px;background:var(--painel);box-shadow:0 0 0 4px var(--tinta),0 8px 0 var(--tinta);overflow:hidden;scroll-margin-top:16px}
+.chat header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px 9px;background:var(--tinta)}
+.chat h2{font-size:20px;line-height:1.2;font-weight:900;letter-spacing:-.025em}
+#aqui{display:flex;align-items:center;gap:7px;font-size:14px;line-height:1.3;font-weight:700;color:var(--suave);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chat[data-e=vivo] #aqui::before{content:"";width:9px;height:9px;border-radius:50%;background:#3DDC84}
+.meio{position:relative;flex:1;min-height:0}
+#falas{height:100%;overflow-y:auto;overscroll-behavior:contain;padding:11px 11px 12px;display:flex;flex-direction:column;gap:9px;scrollbar-width:thin;scrollbar-color:#474E94 transparent}
+#falas:focus-visible{outline-offset:-4px}
+#falas:empty::before{content:"Entrando no chat…";margin:auto;color:var(--suave);font-weight:650;text-align:center}
+.chat[data-e=fora] #falas:empty::before{content:"O chat está fora do ar agora. O placar e o mapa continuam."}
+#falas>*{flex:none}
+#falas>:first-child{margin-top:auto}
+#falas p{overflow-wrap:anywhere}
+#falas time{font-size:11.5px;font-weight:600;opacity:.72;font-variant-numeric:tabular-nums}
+.f{display:flex;align-items:flex-start;gap:8px;max-width:100%}
+.f .av{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--l,#474E94);font-size:15px;font-style:normal;font-weight:900}
+.f>p{min-width:0;padding:6px 11px 8px;border-radius:5px 15px 15px 15px;background:rgba(255,255,255,.1);font-size:16px;line-height:1.35;font-weight:550}
+.f>p b{margin-right:7px;font-size:13px;font-weight:800;color:var(--l,var(--suave))}
+.f .x{display:block}
+.eu{flex-direction:row-reverse}
+.eu>p{border-radius:15px 5px 15px 15px;background:var(--sol);color:var(--tinta);font-weight:650}
+.eu>p b{color:inherit}
+.d{flex:none;align-self:center;display:grid;place-items:center;min-width:36px;min-height:36px;margin:0 -7px 0 -6px;border:0;border-radius:10px;background:none;font-size:13px;font-weight:800;cursor:pointer}
+.d:not(.on)::before{content:"";width:14px;height:16px;opacity:.5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 16'%3E%3Cpath d='M2 15V1.6M2 2.2h9.6L9.4 5.7l2.2 3.5H2' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.d.on{margin:0;padding:0 11px;background:#fff;color:#B3121A}
+.n{align-self:center;max-width:94%;text-align:center}
+.n p{font-size:14.5px;line-height:1.35;font-weight:700;color:var(--suave)}
+.n b{margin-right:6px;font-size:13px;font-weight:800;color:var(--sol)}
+.n .x{display:block;color:#fff}
+.n.v{padding:8px 14px 10px;border-radius:14px;background:var(--verm)}
+.n.v p,.n.v b{color:#fff}
+.n.v .x{font-size:17px;font-weight:900;letter-spacing:-.02em}
+.s{padding:11px 13px 14px;border:3px solid var(--tinta);border-radius:16px;background:linear-gradient(110deg,#7C3AED,#4F39F6)}
+.s .de{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.s small{font-size:12px;font-weight:650;opacity:.86}
+.s .x{margin-top:7px;font-size:16px;line-height:1.35;font-weight:650}
+.s a{display:block;margin-top:10px;padding:9px 14px 11px;border:3px solid var(--tinta);border-radius:13px;background:var(--sol);box-shadow:0 3px 0 var(--tinta);color:var(--tinta);font-size:16px;line-height:1.3;font-weight:900;letter-spacing:-.02em;text-align:center;text-decoration:none}
+.nova{animation:entra .28s cubic-bezier(.2,1.3,.4,1)}
+@keyframes entra{0%{transform:translateY(14px);opacity:0}}
+#novas,#aviso{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);border-radius:12px;box-shadow:0 0 0 3px var(--tinta);font-size:14.5px;line-height:1.3;font-weight:800}
+#novas{min-height:40px;padding:0 16px;border:0;background:#fff;color:var(--tinta);cursor:pointer}
+#novas[hidden],#aviso:empty{display:none}
+#aviso{padding:9px 14px 10px;background:var(--verm);text-align:center;text-wrap:balance}
+#escreve{display:flex;gap:7px;padding:9px 10px 0;border-top:2px solid rgba(201,204,234,.2)}
+#texto{flex:1;min-width:0;min-height:48px;padding:0 14px;border:3px solid var(--tinta);border-radius:14px;background:#fff;color:#111;font:600 16px/1.3 Inter,system-ui,sans-serif}
+#texto::placeholder{color:#5D6284;opacity:1}
+#texto:disabled{background:#C9CCEA}
+#escreve button{flex:none;min-height:48px;padding:0 15px;border:3px solid var(--tinta);border-radius:14px;background:var(--sol);color:var(--tinta);font-size:16px;font-weight:900;letter-spacing:-.02em;cursor:pointer}
+#escreve button:disabled{opacity:.5;cursor:default}
+.quem{padding:3px 13px 10px;font-size:13px;line-height:1.4;font-weight:600;color:var(--suave)}
+.quem b{color:#fff;font-weight:800}
+.quem button{min-height:34px;padding:0 8px;border:0;background:none;color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.quem button:disabled{opacity:.5}
+.quem span{display:block}
+
+@media (min-width:900px),(min-width:640px) and (orientation:landscape){
+  .com-chat main{--alto:clamp(350px,calc(49vh - 78px),490px)}
+  .com-chat #corrida{height:clamp(130px,17vh,190px)}
+  #torcer{gap:8px;margin-top:10px}
+  #torcer button{font-size:15px}
+  .lado{grid-column:1/-1}
+  .chat{width:min(760px,100%);max-width:none;margin:38px auto 0;border-width:5px;border-radius:24px;box-shadow:0 0 0 4px var(--tinta),0 9px 0 var(--tinta);scroll-margin-top:24px}
+}
+@media (min-width:1240px){
+  .com-chat main{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) clamp(300px,23vw,360px);column-gap:clamp(22px,2vw,36px)}
+  .com-chat :is(main,.tudo,footer){max-width:1540px}
+  .lado{grid-column:3;grid-row:1;align-self:stretch}
+  .chat{position:sticky;top:20px;width:100%;height:calc(100vh - 44px);min-height:440px;max-height:1010px;margin:0}
+  #ultima{display:none}
+  .com-chat #agora b{font-size:clamp(17px,1.6vw,24px)}
+}
+@media (max-width:359px){#torcer{gap:3px}#torcer button{font-size:12.5px}#torcer small{font-size:11.5px}.chat h2{font-size:18px}#aqui{font-size:13px}}
+@media (prefers-reduced-motion:reduce){#carimbo.on,.nova{animation:none!important}}
 </style>
 </head>
 <body>
@@ -176,9 +270,14 @@ footer img{display:block;width:142px;height:auto}
   <section class="vivo" data-e="vivo" aria-labelledby="virou">
     <p class="selo"><span><i></i><b id="selo">Ao vivo</b></span><time id="hora">Brasil</time></p>
     <h2 id="virou">Chester na frente</h2>
+    <p id="falta">Fecha à meia-noite</p>
     <canvas id="corrida" aria-hidden="true"></canvas>
-    <ul id="agora"><li><b>22,8%</b>Pernil</li><li class=v><b>29,8%</b>Chester</li><li><b>14,7%</b>Peru</li><li><b>17,0%</b>Bacalhau</li><li><b>15,7%</b>Tender</li></ul>
+    <ul id="agora"><li><b>23,0%</b>Pernil</li><li class=v><b>28,7%</b>Chester</li><li><b>15,1%</b>Peru</li><li><b>17,8%</b>Bacalhau</li><li><b>15,4%</b>Tender</li></ul>
     <p class="nota" id="nota">das buscas no Google por estas cinco carnes</p>
+    <ul id="torcer"><li><button type="button" aria-pressed="false" aria-label="Torcer para pernil" style="--c:#F56DB4">Torcer<small></small></button></li><li><button type="button" aria-pressed="false" aria-label="Torcer para chester" style="--c:#FFC53D">Torcer<small></small></button></li><li><button type="button" aria-pressed="false" aria-label="Torcer para peru" style="--c:#3CCB78">Torcer<small></small></button></li><li><button type="button" aria-pressed="false" aria-label="Torcer para bacalhau" style="--c:#62A6FF">Torcer<small></small></button></li><li><button type="button" aria-pressed="false" aria-label="Torcer para tender" style="--c:#A9AECB">Torcer<small></small></button></li></ul>
+    <p class="tq">Os toques da torcida não mudam o placar.</p>
+    <a id="ultima" href="#chat"><span>Comente a disputa ao vivo</span><em>Comentar</em></a>
+    <p id="carimbo" aria-hidden="true"></p>
   </section>
   </div>
   <div class="dir">
@@ -196,6 +295,16 @@ footer img{display:block;width:142px;height:auto}
     <ul><li><button type="button" data-k="pernil" aria-pressed="false" style="--c:#E8459A"><canvas data-k="pernil" aria-hidden="true"></canvas><span class="t">Pernil<b>8 <small>estados</small></b></span></button></li><li><button type="button" data-k="chester" aria-pressed="false" style="--c:#F2AC12"><canvas data-k="chester" aria-hidden="true"></canvas><span class="t">Chester<b>7 <small>estados</small></b></span></button></li><li><button type="button" data-k="peru" aria-pressed="false" style="--c:#0F8A43"><canvas data-k="peru" aria-hidden="true"></canvas><span class="t">Peru<b>3 <small>estados</small></b></span></button></li><li><button type="button" data-k="bacalhau" aria-pressed="false" style="--c:#3C8DFF"><canvas data-k="bacalhau" aria-hidden="true"></canvas><span class="t">Bacalhau<b>1 <small>estado</small></b></span></button></li><li><button type="button" data-k="tender" aria-pressed="false" style="--c:#8E93B5"><canvas data-k="tender" aria-hidden="true"></canvas><span class="t">Tender<b class=z>0 <small>estados</small></b></span></button></li><li><button type="button" data-k="empate" aria-pressed="false"><span class="eq" aria-hidden="true">=</span><span class="t">Empate<b>8 <small>estados</small></b></span></button></li></ul>
   </section>
   </div>
+  <div class="lado"><section class="chat" id="chat" data-base="https://mapa-da-ceia.umabraco.workers.dev" data-e="indo" aria-labelledby="t-chat">
+    <header><h2 id="t-chat">Chat da ceia</h2><p id="aqui"></p></header>
+    <div class="meio">
+      <div id="falas" role="log" tabindex="0" aria-labelledby="t-chat"></div>
+      <button id="novas" type="button" hidden>Novas mensagens</button>
+      <p id="aviso" role="status"></p>
+    </div>
+    <form id="escreve" autocomplete="off"><label class="leitor" for="texto">Sua mensagem</label><input id="texto" type="text" maxlength="140" enterkeyhint="send" placeholder="Defenda sua carne"><button type="submit" disabled>Enviar</button></form>
+    <p class="quem">Você é <b id="apelido">anônimo</b><button id="troca" type="button">trocar apelido</button><span>Não escreva dados pessoais: todo mundo lê. As mensagens somem em 26/12.</span></p>
+  </section></div>
   <section id="ficha" aria-label="Resultado do estado">
     <canvas id="cena" aria-hidden="true"></canvas>
     <p class="leitor" id="fala" aria-live="polite"></p>
@@ -221,10 +330,11 @@ footer img{display:block;width:142px;height:auto}
 </details>
 <footer>
   <p>Dados do Google Trends, categoria Comida e bebida, coletados com a <a href="https://www.searchapi.io/docs/google-trends?utm_source=mapa-da-ceia&amp;utm_medium=referral&amp;utm_campaign=2026-12-24-mapa-da-ceia&amp;utm_content=fonte">API da SearchApi</a>. A conta compara só estas cinco carnes. O Google informa a proporção das buscas, não a quantidade, e busca nem sempre é o que vai para a mesa. Empate é quando a diferença fica em até 3 pontos.</p>
-  <p>Mapa dos estados: de 17 a 24 de dezembro de 2026, média de 8 coletas feitas na manhã do dia 24. Placar do Brasil: média de 15 minutos, com cerca de 15 minutos de atraso, até o fim do dia 24. Desenho do mapa: IBGE.</p>
+  <p>Mapa dos estados: de 17 a 24 de dezembro de 2026, média de 8 coletas feitas na manhã do dia 24. Placar do Brasil: média de 15 minutos, com cerca de 15 minutos de atraso, até o fim do dia 24. Desenho do mapa: IBGE. As visitas são contadas sem cookies, pela Cloudflare. As mensagens do chat passam por lá e somem em 26 de dezembro.</p>
   <a class="logo" href="https://www.searchapi.io/?utm_source=mapa-da-ceia&amp;utm_medium=referral&amp;utm_campaign=2026-12-24-mapa-da-ceia&amp;utm_content=logo"><img src="logo.svg" alt="SearchApi" width="170" height="35"></a>
 </footer>
-<script id="dados" type="application/json">{"url":"https://gabsferreira.github.io/mapa-da-ceia","uf":{"RO":{"n":"Rondônia","em":"Em","g":["pernil"],"m":{"pernil":35.5,"chester":21.2,"peru":24.8,"bacalhau":14.5,"tender":4},"b":[224.0,819.0,402.7,968.8]},"AC":{"n":"Acre","em":"No","g":["pernil","peru"],"m":{"pernil":34.6,"chester":27.8,"peru":32,"bacalhau":5.6,"tender":0},"b":[41.5,796.4,228.6,902.0]},"AM":{"n":"Amazonas","em":"No","g":["chester","peru","bacalhau"],"m":{"pernil":22,"chester":26,"peru":24,"bacalhau":24,"tender":4},"b":[46.3,551.3,496.2,867.3]},"RR":{"n":"Roraima","em":"Em","g":["peru"],"m":{"pernil":24.8,"chester":23.5,"peru":32.4,"bacalhau":19.4,"tender":0},"b":[274.5,472.0,425.1,651.5]},"PA":{"n":"Pará","em":"No","g":["peru"],"m":{"pernil":22,"chester":19.9,"peru":30.1,"bacalhau":24,"tender":4},"b":[425.1,542.3,751.2,867.9]},"AP":{"n":"Amapá","em":"No","g":["pernil","peru"],"m":{"pernil":32.2,"chester":17.5,"peru":32.2,"bacalhau":18,"tender":0},"b":[527.3,492.0,654.3,642.5]},"TO":{"n":"Tocantins","em":"No","g":["pernil"],"m":{"pernil":44.4,"chester":26,"peru":16.5,"bacalhau":10.2,"tender":2.9},"b":[632.3,745.5,760.5,962.9]},"MA":{"n":"Maranhão","em":"No","g":["pernil","chester","peru"],"m":{"pernil":28.9,"chester":28,"peru":28,"bacalhau":11.1,"tender":4},"b":[682.8,637.7,859.7,878.6]},"PI":{"n":"Piauí","em":"No","g":["peru"],"m":{"pernil":26.9,"chester":21,"peru":39.4,"bacalhau":10,"tender":2.8},"b":[752.1,682.3,895.9,896.4]},"CE":{"n":"Ceará","em":"No","g":["chester"],"m":{"pernil":28.2,"chester":37,"peru":24,"bacalhau":7,"tender":3.8},"b":[869.4,683.0,975.1,815.6]},"RN":{"n":"Rio Grande do Norte","em":"No","g":["chester"],"m":{"pernil":22.6,"chester":39,"peru":21.8,"bacalhau":13.6,"tender":3},"b":[941.3,736.7,1033.2,792.8]},"PB":{"n":"Paraíba","em":"Na","g":["chester"],"m":{"pernil":21,"chester":32.2,"peru":21,"bacalhau":22,"tender":3.8},"b":[936.7,768.0,1037.6,827.6]},"PE":{"n":"Pernambuco","em":"Em","g":["chester","bacalhau"],"m":{"pernil":18.2,"chester":31.8,"peru":14,"bacalhau":30,"tender":6},"b":[870.8,800.6,1037.2,858.5]},"AL":{"n":"Alagoas","em":"Em","g":["chester"],"m":{"pernil":21.8,"chester":31,"peru":19.2,"bacalhau":23,"tender":5},"b":[950.1,841.2,1028.5,885.1]},"SE":{"n":"Sergipe","em":"Em","g":["chester"],"m":{"pernil":22.2,"chester":32,"peru":21,"bacalhau":19,"tender":5.8},"b":[950.1,859.3,996.9,913.0]},"BA":{"n":"Bahia","em":"Na","g":["chester","pernil"],"m":{"pernil":26,"chester":28.2,"peru":20.5,"bacalhau":20.2,"tender":5},"b":[738.2,833.6,972.9,1090.4]},"MG":{"n":"Minas Gerais","em":"Em","g":["pernil"],"m":{"pernil":44.9,"chester":22.1,"peru":14,"bacalhau":14,"tender":5},"b":[624.6,983.3,909.0,1210.5]},"ES":{"n":"Espírito Santo","em":"No","g":["pernil"],"m":{"pernil":30,"chester":26,"peru":12,"bacalhau":24,"tender":8},"b":[857.7,1078.8,913.8,1168.0]},"RJ":{"n":"Rio de Janeiro","em":"No","g":["bacalhau"],"m":{"pernil":20,"chester":17.6,"peru":6,"bacalhau":49.9,"tender":6.5},"b":[781.1,1154.0,880.9,1222.1]},"SP":{"n":"São Paulo","em":"Em","g":["pernil"],"m":{"pernil":37.8,"chester":21,"peru":14,"bacalhau":15,"tender":12.2},"b":[572.2,1128.2,799.5,1273.0]},"PR":{"n":"Paraná","em":"No","g":["pernil","chester"],"m":{"pernil":30,"chester":29,"peru":17,"bacalhau":13,"tender":11},"b":[533.8,1199.8,701.4,1309.9]},"SC":{"n":"Santa Catarina","em":"Em","g":["chester"],"m":{"pernil":20.4,"chester":36,"peru":20.6,"bacalhau":14,"tender":9},"b":[553.7,1290.5,692.5,1379.0]},"RS":{"n":"Rio Grande do Sul","em":"No","g":["chester"],"m":{"pernil":15,"chester":39.9,"peru":27.4,"bacalhau":10.8,"tender":7},"b":[458.2,1319.5,658.7,1493.9]},"MS":{"n":"Mato Grosso do Sul","em":"Em","g":["pernil"],"m":{"pernil":32,"chester":23,"peru":20,"bacalhau":16,"tender":9},"b":[443.6,1059.9,627.7,1240.5]},"MT":{"n":"Mato Grosso","em":"Em","g":["pernil"],"m":{"pernil":33,"chester":25.9,"peru":17.8,"bacalhau":17.4,"tender":6},"b":[355.7,802.7,645.5,1082.6]},"GO":{"n":"Goiás","em":"Em","g":["pernil"],"m":{"pernil":45,"chester":24.1,"peru":13,"bacalhau":12.9,"tender":5},"b":[568.6,934.8,755.2,1120.8]},"DF":{"n":"Distrito Federal","em":"No","g":["pernil","chester"],"m":{"pernil":30,"chester":28,"peru":13,"bacalhau":20,"tender":9},"b":[694.8,1016.1,719.6,1030.5]}},"vivo":{"c":["pernil","chester","peru","bacalhau","tender"],"t":1798135980,"v":[[248,279,157,185,131],[251,283,154,181,131],[249,283,160,176,132],[248,278,163,175,136],[242,285,167,173,133],[241,302,162,168,127],[233,312,159,165,131],[233,307,158,170,132],[230,313,157,168,132],[232,302,159,175,132],[236,297,160,174,133],[235,299,166,167,133],[238,298,164,167,133],[239,299,161,167,134],[237,300,161,164,138],[226,302,163,158,151],[225,304,164,156,151],[220,302,162,163,153],[224,308,158,162,148],[219,313,153,169,146],[218,315,155,167,145],[226,309,152,168,145],[224,311,155,163,147],[225,315,152,160,148],[228,312,150,159,151],[227,307,149,160,157],[228,308,147,165,152],[228,305,151,166,150],[227,309,150,166,148],[225,312,150,169,144],[227,311,153,167,142],[226,308,157,168,141],[231,307,156,167,139],[225,309,158,170,138],[227,304,162,167,140],[230,296,148,175,151],[228,301,148,177,146],[232,300,149,174,145],[230,298,150,175,147],[225,306,151,171,147],[226,306,151,167,150],[227,300,152,168,153],[224,298,149,171,158],[226,294,151,173,156],[228,298,147,170,157]],"em":1798138800}}</script>
+<div id="voa" aria-hidden="true"></div>
+<script id="dados" type="application/json">{"url":"https://gabsferreira.github.io/mapa-da-ceia","uf":{"RO":{"n":"Rondônia","em":"Em","g":["pernil"],"m":{"pernil":35.5,"chester":21.2,"peru":24.8,"bacalhau":14.5,"tender":4},"b":[224.0,819.0,402.7,968.8]},"AC":{"n":"Acre","em":"No","g":["pernil","peru"],"m":{"pernil":34.6,"chester":27.8,"peru":32,"bacalhau":5.6,"tender":0},"b":[41.5,796.4,228.6,902.0]},"AM":{"n":"Amazonas","em":"No","g":["chester","peru","bacalhau"],"m":{"pernil":22,"chester":26,"peru":24,"bacalhau":24,"tender":4},"b":[46.3,551.3,496.2,867.3]},"RR":{"n":"Roraima","em":"Em","g":["peru"],"m":{"pernil":24.8,"chester":23.5,"peru":32.4,"bacalhau":19.4,"tender":0},"b":[274.5,472.0,425.1,651.5]},"PA":{"n":"Pará","em":"No","g":["peru"],"m":{"pernil":22,"chester":19.9,"peru":30.1,"bacalhau":24,"tender":4},"b":[425.1,542.3,751.2,867.9]},"AP":{"n":"Amapá","em":"No","g":["pernil","peru"],"m":{"pernil":32.2,"chester":17.5,"peru":32.2,"bacalhau":18,"tender":0},"b":[527.3,492.0,654.3,642.5]},"TO":{"n":"Tocantins","em":"No","g":["pernil"],"m":{"pernil":44.4,"chester":26,"peru":16.5,"bacalhau":10.2,"tender":2.9},"b":[632.3,745.5,760.5,962.9]},"MA":{"n":"Maranhão","em":"No","g":["pernil","chester","peru"],"m":{"pernil":28.9,"chester":28,"peru":28,"bacalhau":11.1,"tender":4},"b":[682.8,637.7,859.7,878.6]},"PI":{"n":"Piauí","em":"No","g":["peru"],"m":{"pernil":26.9,"chester":21,"peru":39.4,"bacalhau":10,"tender":2.8},"b":[752.1,682.3,895.9,896.4]},"CE":{"n":"Ceará","em":"No","g":["chester"],"m":{"pernil":28.2,"chester":37,"peru":24,"bacalhau":7,"tender":3.8},"b":[869.4,683.0,975.1,815.6]},"RN":{"n":"Rio Grande do Norte","em":"No","g":["chester"],"m":{"pernil":22.6,"chester":39,"peru":21.8,"bacalhau":13.6,"tender":3},"b":[941.3,736.7,1033.2,792.8]},"PB":{"n":"Paraíba","em":"Na","g":["chester"],"m":{"pernil":21,"chester":32.2,"peru":21,"bacalhau":22,"tender":3.8},"b":[936.7,768.0,1037.6,827.6]},"PE":{"n":"Pernambuco","em":"Em","g":["chester","bacalhau"],"m":{"pernil":18.2,"chester":31.8,"peru":14,"bacalhau":30,"tender":6},"b":[870.8,800.6,1037.2,858.5]},"AL":{"n":"Alagoas","em":"Em","g":["chester"],"m":{"pernil":21.8,"chester":31,"peru":19.2,"bacalhau":23,"tender":5},"b":[950.1,841.2,1028.5,885.1]},"SE":{"n":"Sergipe","em":"Em","g":["chester"],"m":{"pernil":22.2,"chester":32,"peru":21,"bacalhau":19,"tender":5.8},"b":[950.1,859.3,996.9,913.0]},"BA":{"n":"Bahia","em":"Na","g":["chester","pernil"],"m":{"pernil":26,"chester":28.2,"peru":20.5,"bacalhau":20.2,"tender":5},"b":[738.2,833.6,972.9,1090.4]},"MG":{"n":"Minas Gerais","em":"Em","g":["pernil"],"m":{"pernil":44.9,"chester":22.1,"peru":14,"bacalhau":14,"tender":5},"b":[624.6,983.3,909.0,1210.5]},"ES":{"n":"Espírito Santo","em":"No","g":["pernil"],"m":{"pernil":30,"chester":26,"peru":12,"bacalhau":24,"tender":8},"b":[857.7,1078.8,913.8,1168.0]},"RJ":{"n":"Rio de Janeiro","em":"No","g":["bacalhau"],"m":{"pernil":20,"chester":17.6,"peru":6,"bacalhau":49.9,"tender":6.5},"b":[781.1,1154.0,880.9,1222.1]},"SP":{"n":"São Paulo","em":"Em","g":["pernil"],"m":{"pernil":37.8,"chester":21,"peru":14,"bacalhau":15,"tender":12.2},"b":[572.2,1128.2,799.5,1273.0]},"PR":{"n":"Paraná","em":"No","g":["pernil","chester"],"m":{"pernil":30,"chester":29,"peru":17,"bacalhau":13,"tender":11},"b":[533.8,1199.8,701.4,1309.9]},"SC":{"n":"Santa Catarina","em":"Em","g":["chester"],"m":{"pernil":20.4,"chester":36,"peru":20.6,"bacalhau":14,"tender":9},"b":[553.7,1290.5,692.5,1379.0]},"RS":{"n":"Rio Grande do Sul","em":"No","g":["chester"],"m":{"pernil":15,"chester":39.9,"peru":27.4,"bacalhau":10.8,"tender":7},"b":[458.2,1319.5,658.7,1493.9]},"MS":{"n":"Mato Grosso do Sul","em":"Em","g":["pernil"],"m":{"pernil":32,"chester":23,"peru":20,"bacalhau":16,"tender":9},"b":[443.6,1059.9,627.7,1240.5]},"MT":{"n":"Mato Grosso","em":"Em","g":["pernil"],"m":{"pernil":33,"chester":25.9,"peru":17.8,"bacalhau":17.4,"tender":6},"b":[355.7,802.7,645.5,1082.6]},"GO":{"n":"Goiás","em":"Em","g":["pernil"],"m":{"pernil":45,"chester":24.1,"peru":13,"bacalhau":12.9,"tender":5},"b":[568.6,934.8,755.2,1120.8]},"DF":{"n":"Distrito Federal","em":"No","g":["pernil","chester"],"m":{"pernil":30,"chester":28,"peru":13,"bacalhau":20,"tender":9},"b":[694.8,1016.1,719.6,1030.5]}},"vivo":{"c":["pernil","chester","peru","bacalhau","tender"],"t":1798138980,"v":[[230,299,145,173,153],[229,299,146,171,155],[228,303,141,172,156],[228,299,142,172,159],[231,295,148,169,157],[236,297,151,167,149],[237,296,153,163,151],[235,300,156,157,152],[233,300,157,159,151],[235,300,160,160,145],[232,302,168,156,142],[236,304,166,148,146],[234,306,166,148,146],[235,298,175,145,147],[228,301,172,146,153],[237,301,168,155,139],[237,299,166,155,143],[238,298,165,157,142],[234,302,162,158,144],[231,304,161,157,147],[229,296,162,158,155],[227,298,161,160,154],[229,294,164,160,153],[230,291,160,161,158],[227,291,164,157,161],[223,289,161,160,167],[224,287,162,161,166],[227,285,159,163,166],[227,285,159,165,164],[228,292,161,162,157],[225,289,159,164,163],[222,293,163,166,156],[220,295,162,167,156],[222,296,161,166,155],[216,299,160,171,154],[213,286,162,181,158],[212,285,163,179,161],[212,286,162,182,158],[214,285,163,181,157],[215,286,161,185,153],[213,292,158,180,157],[218,290,158,181,153],[222,293,153,180,152],[230,292,149,178,151],[230,287,151,178,154]],"em":1798141800}}</script>
 <script>/* Contas e letras usadas pelos desenhos (o mesmo kit do vídeo, só com o que a página usa). */
 for (const P of [CanvasRenderingContext2D, Path2D]) if (!P.prototype.roundRect) P.prototype.roundRect = function (x, y, w, h, r) { r = Math.min(+r || 0, w / 2, h / 2); this.moveTo(x + r, y); this.arcTo(x + w, y, x + w, y + h, r); this.arcTo(x + w, y + h, x, y + h, r); this.arcTo(x, y + h, x, y, r); this.arcTo(x, y, x + w, y, r); this.closePath(); };
 window.KIT = (() => {
@@ -396,6 +506,106 @@ window.CENAS = (() => {
   return { estado, luta, corrida, boneco, pilula, COR, ESC, CLA, NOME, TINTA, SOL };
 })();
 
+/* A torcida: contagem para a meia-noite, toques nos bonecos, chat ao vivo e a comemoração da virada. Se o servidor cair, o resto da página segue igual. */
+window.TORCIDA = (() => {
+  const $ = s => document.querySelector(s), sala = $("#chat"), lista = $("#falas"), campo = $("#texto"), envia = $("#escreve button"), aviso = $("#aviso"), novas = $("#novas"), voa = $("#voa"), carimbo = $("#carimbo"), botoes = [...document.querySelectorAll("#torcer button")];
+  const BASE = sala.dataset.base, { NOME, CLA } = CENAS, CARNES = Object.keys(NOME), quieto = matchMedia("(prefers-reduced-motion: reduce)"), MEIA = Date.parse("2026-12-25T03:00:00Z"), APAGA = Date.parse("2026-12-26T03:00:00Z");
+  const guarda = { le(k) { try { return localStorage.getItem("ceia-" + k); } catch { return null; } }, poe(k, v) { try { localStorage.setItem("ceia-" + k, v); } catch {} } }, poe = (e, s) => { if (e.textContent !== s) e.textContent = s; }, mil = n => n.toLocaleString("pt-BR");
+  const nova = () => [...crypto.getRandomValues(new Uint8Array(12))].map(b => b.toString(16).padStart(2, "0")).join("");
+  let eu = guarda.le("eu"); if (!/^[0-9a-f]{24}$/.test(eu || "")) guarda.poe("eu", eu = nova()); let lado = /^[0-4]$/.test(guarda.le("lado") || "") ? +guarda.le("lado") : -1;
+  let w = null, dentro = false, falhas = 0, tR = 0, desligado = false, fechado = false, relogio = 0, total = null, lider = null, V = null, tarde = Date.now() >= APAGA;
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
+
+  /* ---------- bonecos ---------- */
+  const fotos = {}; function foto(k) { if (!fotos[k]) { const c = el("canvas"); c.width = c.height = 96; CENAS.boneco(c.getContext("2d"), k, 48, 48, 96 / 730, k === "bacalhau" ? 1 : .5, { boca: "riso" }); fotos[k] = c.toDataURL(); } return fotos[k]; }
+  function sobe(i, meu) {
+    if (quieto.matches || document.hidden || voa.childElementCount > (meu ? 34 : 14)) return; const b = botoes[i].getBoundingClientRect(), c = lista.getBoundingClientRect(); let x, y, alto;
+    if (b.bottom > 70 && b.top < innerHeight - 10) { x = b.left + b.width / 2; y = b.top + 6; alto = Math.min(340, Math.max(120, y - 30)); } else if (c.top < innerHeight - 130 && c.bottom > 150) { x = c.right - 44; y = Math.min(c.bottom, innerHeight) - 24; alto = Math.min(300, c.height * .8); } else return;
+    const e = el("img"), t = meu ? 44 + Math.random() * 16 : 27 + Math.random() * 8, dx = (Math.random() - .5) * 90, g = (Math.random() - .5) * 50; e.src = foto(CARNES[i]); e.width = e.height = t; e.alt = ""; voa.append(e); const p = (f, s, r, o) => ({ transform: `translate(${x - t / 2 + dx * f}px,${y - t / 2 - alto * f}px) scale(${s}) rotate(${r}deg)`, opacity: o });
+    e.animate([p(0, .3, 0, 1), { ...p(.14, 1.18, g * .3, 1), offset: .14 }, { ...p(.75, 1, g, 1), offset: .72 }, p(1, .8, g * 1.4, 0)], { duration: 1500 + Math.random() * 700, easing: "cubic-bezier(.2,.6,.4,1)" }).onfinish = () => e.remove();
+  }
+  /* ---------- torcer ---------- */
+  const fila = [0, 0, 0, 0, 0], eco = [0, 0, 0, 0, 0]; let tF = 0;
+  const conta = () => botoes.forEach((b, i) => { poe(b.lastChild, total ? mil(total[i] + fila[i] + eco[i]) : " "); b.setAttribute("aria-pressed", String(i === lado)); });
+  botoes.forEach((b, i) => b.addEventListener("click", () => {
+    if (fechado) return; if (lado !== i) { lado = i; guarda.poe("lado", i); } if (fila.reduce((a, x) => a + x) < 15) fila[i]++; sobe(i, true); if (!quieto.matches) b.animate?.([{ transform: "scale(.93)" }, { transform: "none" }], { duration: 160 }); conta(); tF ||= setTimeout(manda, 650);
+  }));
+  function manda() { tF = 0; if (!fila.some(Boolean) || !dentro) return; w.send(JSON.stringify({ t: "c", n: fila })); fila.forEach((n, i) => { eco[i] += n; fila[i] = 0; }); }
+
+  /* ---------- mensagens ---------- */
+  const hora = s => new Date(s * 1e3).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }), UTM = "utm_source=mapa-da-ceia&utm_medium=referral&utm_campaign=2026-12-24-mapa-da-ceia&utm_content=chat-", ONDE = { conta: "users/sign_up", casa: "", docs: "docs/google-trends" };
+  function linha(m) {
+    const li = el("div", { p: "f", n: "n", s: "s" }[m.q] || "f"); li.dataset.i = m.i; const nome = el("b", "", m.n), quando = el("time", "", hora(m.h));
+    if (m.q === "s") {
+      const img = el("img"), a = el("a", "ir", m.bt || "Conhecer a SearchApi"), topo = el("p", "de"); img.src = "logo.svg"; img.alt = "SearchApi"; img.width = 118; img.height = 24; a.href = `https://www.searchapi.io/${ONDE[m.u] ?? ""}?${UTM}${String(m.b | 0).padStart(2, "0")}`; if (matchMedia("(hover: hover) and (pointer: fine)").matches) { a.target = "_blank"; a.rel = "noopener"; } topo.append(img, el("small", "", "recado automático")); li.append(topo, el("p", "x", m.x), a); return li;
+    }
+    if (m.q === "n") { const p = el("p"); if (/^VIRADA/.test(m.x)) li.classList.add("v"); p.append(nome, quando, el("span", "x", m.x)); li.append(p); return li; }
+    if (m.eu) li.classList.add("eu"); const p = el("p"); let av; if (m.l >= 0) { av = el("img", "av"); av.src = foto(CARNES[m.l]); av.alt = "Torce para " + CARNES[m.l]; av.width = av.height = 34; li.style.setProperty("--l", CLA[CARNES[m.l]]); } else { av = el("i", "av", m.n[0]); av.setAttribute("aria-hidden", "true"); }
+    p.append(nome, quando, el("span", "x", m.x)); li.append(av, p);
+    if (!m.eu) { const d = el("button", "d"); d.type = "button"; d.setAttribute("aria-label", "Denunciar a mensagem de " + m.n); let t = 0; const volta = () => { d.className = "d"; d.textContent = ""; }; d.addEventListener("click", () => { if (!d.classList.contains("on")) { d.classList.add("on"); d.textContent = "Denunciar?"; t = setTimeout(volta, 4000); return; } clearTimeout(t); if (dentro) w.send(JSON.stringify({ t: "d", i: m.i })); li.remove(); diz("Obrigado. A mensagem sumiu para você e vai para revisão."); }); li.append(d); }
+    return li;
+  }
+  const noFim = () => lista.scrollHeight - lista.scrollTop - lista.clientHeight < 70, desce = suave => { lista.scrollTo({ top: lista.scrollHeight, behavior: suave && !quieto.matches ? "smooth" : "auto" }); novas.hidden = true; };
+  function chega(m) { const f = noFim(); if (lista.querySelector(`[data-i="${m.i}"]`)) return; const li = linha(m); li.classList.add("nova"); lista.append(li); while (lista.childElementCount > 120) lista.firstChild.remove(); if (f || m.eu) desce(true); else novas.hidden = false; faixa(m); }
+  function faixa(m) { const s = $("#ultima span"); if (m.q === "s" || !s) return; s.textContent = ""; s.append(el("b", "", m.n), " " + m.x); }
+  novas.addEventListener("click", () => desce(true)); lista.addEventListener("scroll", () => { if (noFim()) novas.hidden = true; }, { passive: true });
+  let tA = 0; function diz(s, fica) { clearTimeout(tA); aviso.textContent = s; if (s && !fica) tA = setTimeout(() => { aviso.textContent = ""; }, 7000); }
+  const NAO = { vazio: "Escreva alguma coisa antes de enviar.", letras: "Aqui só passam letras, números e emojis.", grito: "É muito emoji de uma vez só.", link: "Aqui não dá para mandar link.", dado: "Telefone, e-mail e documento não podem aparecer aqui.", palavra: "Essa não passou. Tente sem ofensa nem palavrão.", politica: "Política fica fora desta mesa.", ajuda: "Se a noite está pesada, o CVV conversa com você de graça, a qualquer hora: ligue 188.", revisao: "Essa não passou. Tente de outro jeito.", repetida: "Essa mensagem acabou de aparecer.", fechado: "O chat já fechou.", calma: s => `Calma. Dá para enviar de novo em ${s}s.`, calado: s => `Você está de molho por ${s} min.` };
+
+  /* ---------- escrever ---------- */
+  let mandou = "", tM = 0; const livre = () => { clearTimeout(tM); mandou = ""; envia.disabled = !dentro || fechado; };
+  envia.addEventListener("pointerdown", e => e.preventDefault());   // o teclado do celular não fecha a cada mensagem
+  $("#escreve").addEventListener("submit", e => { e.preventDefault(); const x = campo.value.trim(); if (!x || mandou || fechado) return; if (!dentro) return diz("Sem conexão com o chat. Tentando de novo…"); mandou = campo.value; envia.disabled = true; w.send(JSON.stringify({ t: "m", x })); tM = setTimeout(() => { livre(); diz("Não chegou no chat. Tente de novo."); }, 6000); });
+  $("#troca").addEventListener("click", () => { if ($("#troca").disabled) return; $("#troca").disabled = true; setTimeout(() => { $("#troca").disabled = false; }, 4000); guarda.poe("eu", eu = nova()); falhas = 0; solta(); entra(); });
+  for (const a of document.querySelectorAll('a[href="#chat"]')) a.addEventListener("click", e => { e.preventDefault(); sala.scrollIntoView({ behavior: quieto.matches ? "auto" : "smooth", block: "start" }); if (matchMedia("(pointer: fine)").matches) campo.focus({ preventScroll: true }); });
+
+  /* ---------- conexão ---------- */
+  const estado = e => { sala.dataset.e = e; }, quantos = n => poe($("#aqui"), n > 1 ? mil(n) + " pessoas aqui" : "Só você aqui agora");
+  function solta() { clearTimeout(tR); dentro = false; const v = w; w = null; if (v) { v.onopen = v.onmessage = v.onclose = v.onerror = null; try { v.close(1000); } catch {} } livre(); }
+  function entra() {
+    if (w || desligado || tarde || document.hidden) return; if (sala.dataset.e !== "vivo") estado("indo");
+    try { w = new WebSocket(BASE.replace(/^http/, "ws") + `/sala?s=${eu}&l=${lado < 0 ? "" : lado}`); } catch { return caiu(); }
+    const este = w; tR = setTimeout(() => { if (w === este && !dentro) { solta(); caiu(); } }, 9000);
+    w.onmessage = e => {
+      if (e.data === ".") return; let d; try { d = JSON.parse(e.data); } catch { return; }
+      if (d.t === "oi") { clearTimeout(tR); dentro = true; falhas = 0; relogio = d.h * 1e3 - Date.now(); total = d.c; eco.fill(0); poe($("#apelido"), d.n); lista.replaceChildren(...d.m.map(linha)); desce(); const u = d.m.filter(m => m.q !== "s").pop(); if (u) faixa(u); quantos(d.g); diz(""); d.f ? acabou() : volta(); livre(); conta(); if (fila.some(Boolean)) tF ||= setTimeout(manda, 100); }
+      else if (d.t === "m") { if (d.m.eu && mandou) { if (campo.value === mandou) campo.value = ""; livre(); diz(""); } chega(d.m); }
+      else if (d.t === "p") { total = d.c; quantos(d.g); d.d.forEach((n, i) => { const meu = Math.min(n, eco[i]); eco[i] = 0; for (let j = 0; j < Math.min(2, n - meu); j++) setTimeout(sobe, j * 120 + Math.random() * 200, i); }); conta(); }
+      else if (d.t === "x") { for (const i of d.i) lista.querySelector(`[data-i="${i}"]`)?.remove(); if (noFim()) novas.hidden = true; }
+      else if (d.t === "e") { livre(); const n = NAO[d.k] || NAO.revisao; diz(typeof n === "function" ? n(d.s || 1) : n, d.k === "ajuda"); }
+      else if (d.t === "f") acabou();
+    };
+    w.onclose = () => { if (w === este) { solta(); caiu(); } }; w.onerror = () => {};
+  }
+  function caiu() { falhas++; if (falhas > 1) { estado("fora"); poe($("#aqui"), "Fora do ar"); total = falhas > 3 ? null : total; conta(); } if (desligado || tarde || falhas > 40) return; clearTimeout(tR); tR = setTimeout(entra, Math.min(30e3, 700 * 1.7 ** Math.min(falhas, 9)) * (.6 + Math.random() * .8)); }
+  const convite = campo.placeholder; function acabou() { fechado = true; estado("fim"); poe($("#aqui"), "Chat encerrado"); campo.disabled = envia.disabled = true; campo.placeholder = "O chat fechou. Feliz Natal!"; for (const b of botoes) b.disabled = true; diz(""); }
+  function volta() { fechado = false; estado("vivo"); campo.disabled = false; campo.placeholder = convite; for (const b of botoes) b.disabled = false; }
+  setInterval(() => { if (dentro) try { w.send("."); } catch {} }, 50e3);
+  let tH = 0; document.addEventListener("visibilitychange", () => { clearTimeout(tH); if (document.hidden) tH = setTimeout(solta, 90e3); else if (!w) { falhas = 0; clearTimeout(tR); entra(); } }); addEventListener("online", () => { if (!w) { falhas = 0; clearTimeout(tR); entra(); } });
+
+  /* ---------- o tempo que falta ---------- */
+  function falta() {
+    const e = $("#falta"), s = Math.ceil((MEIA - Date.now() - relogio) / 1e3), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, d = n => String(n).padStart(2, "0"); poe(e, V?.fim ? "Placar encerrado" : s <= 0 ? "Fechou! Contando as últimas buscas" : h ? `Faltam ${h}h ${d(m)}min para fechar` : m ? `Faltam ${m}min ${d(s % 60)}s para fechar` : s > 1 ? `Faltam ${s} segundos!` : "Falta 1 segundo!"); e.classList.toggle("ja", !V?.fim && s > 0 && s < 3600);
+  }
+  /* ---------- virada ---------- */
+  function festa(i, texto) {
+    carimbo.textContent = texto; carimbo.style.setProperty("--c", CLA[CARNES[i]]); carimbo.classList.remove("on"); void carimbo.offsetWidth; carimbo.classList.add("on"); clearTimeout(festa.t); festa.t = setTimeout(() => carimbo.classList.remove("on"), 4200); if (quieto.matches || document.hidden) return; const r = $(".vivo").getBoundingClientRect(); if (r.bottom < 80 || r.top > innerHeight - 40) return;
+    $(".vivo").animate([0, -7, 6, -4, 3, 0].map(x => ({ transform: `translateX(${x}px)` })), { duration: 420 }); for (let j = 0; j < 7; j++) setTimeout(sobe, j * 130, i, true);
+    for (let j = 0; j < 44; j++) { const e = el("i"), l = j % 2 ? 1 : -1, x = l > 0 ? r.right - 12 : r.left + 12, y = r.bottom - 30, dx = -l * (30 + Math.random() * r.width * .85), dy = -(120 + Math.random() * 240), g = Math.random() * 900 - 450, p = (a, b, c, o = 1) => ({ transform: `translate(${x + a}px,${y + b}px) rotate(${c}deg)`, opacity: o }); e.style.cssText = `width:${6 + Math.random() * 7}px;height:${9 + Math.random() * 9}px;background:${["#fff", "#FFE14D", "#E3262E", CLA[CARNES[i]], "#7CF0C8"][j % 5]}`; voa.append(e); e.animate([p(0, 0, 0), { ...p(dx * .7, dy, g * .5), offset: .38, easing: "ease-in" }, p(dx, 260, g, .6)], { duration: 1500 + Math.random() * 900, delay: Math.random() * 180, easing: "cubic-bezier(.1,.7,.4,1)", fill: "backwards" }).onfinish = () => e.remove(); }
+  }
+  function placar(v, dados, pronto) { V = dados; if (!pronto) return; const i = v.indexOf(Math.max(...v)), o = [...v].sort((a, b) => b - a); if (lider === null) { lider = { i, fim: dados.fim }; return; } if (dados.fim && !lider.fim) { lider = { i, fim: 1 }; return festa(i, o[0] - o[1] > 3 ? "DEU " + CARNES[i].toUpperCase() + "!" : "EMPATE!"); } if (!dados.fim && i !== lider.i && o[0] - o[1] >= .5) { lider.i = i; festa(i, "VIRADA!"); } }
+
+  /* ---------- contagem de visitas e de cliques: sem cookies, sem guardar quem é ---------- */
+  const conte = q => { try { navigator.sendBeacon(BASE + q); } catch {} };
+  function visita() { let r = ""; try { r = sessionStorage.getItem("ceia-veio") ?? document.referrer; sessionStorage.removeItem("ceia-veio"); } catch { r = document.referrer; } const novo = !guarda.le("veio"); guarda.poe("veio", 1); r = new URLSearchParams(location.search).get("utm_source") || r; try { r = new URL(r).host || r; } catch {} conte(`/v?p=mapa&d=${matchMedia("(pointer: coarse)").matches ? "cel" : "pc"}&r=${encodeURIComponent(r.slice(0, 80))}${novo ? "&u=1" : ""}`); }
+  const clique = e => { if (e.type === "auxclick" && e.button !== 1) return; const a = e.target.closest?.("a[href*='searchapi.io/'],#zap,#copiar"); if (a) conte("/k?o=" + (a.id || new URL(a.href).searchParams.get("utm_content"))); }; for (const t of ["click", "auxclick"]) document.addEventListener(t, clique, true);
+
+  /* ---------- começo ---------- */
+  if (tarde) { document.documentElement.classList.remove("com-chat"); for (const s of [".lado", "#torcer", ".tq", "#ultima", "#falta"]) $(s)?.remove(); } else { falta(); setInterval(falta, 1000); conta(); envia.disabled = true; }
+  let ligou = false; function liga(d) { V = d; if (d.chat === 0) { if (!desligado) { desligado = true; solta(); estado("fora"); poe($("#aqui"), "Fora do ar"); } return; } desligado = false; if (ligou) return; ligou = true; visita(); setTimeout(entra, 350); }
+  return { liga, placar, festa };
+})();
+
 /* Liga o placar ao vivo, o mapa, a lista de estados, a ficha do estado, a contagem de estados e os botões de mandar. */
 (async () => {
   const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)], D = JSON.parse($("#dados").textContent), BAT = 14000 / 30, quieto = matchMedia("(prefers-reduced-motion: reduce)"), largo = matchMedia("(min-width: 900px), (min-width: 640px) and (orientation: landscape)");
@@ -422,7 +632,7 @@ window.CENAS = (() => {
   const alvo = () => V.fim ? 0 : Math.max(V.t, Math.min(Date.now() / 1000 - ATRASO, V.t + 60 * (V.v.length - 1)));
   const em = s => { const n = V.v.length - 1, x = V.fim ? n : KIT.cl((s - V.t) / 60, 0, n), i = Math.floor(x), a = V.v[i], b = V.v[Math.min(n, i + 1)]; return a.map((q, j) => (q + (b[j] - q) * (x - i)) / 10); };
   const naFrente = v => { const r = v.map(x => Math.round(x * 10)), t = Math.max(...r); return CARNES.filter((_, i) => t - r[i] <= 30).sort((a, b) => r[CARNES.indexOf(b)] - r[CARNES.indexOf(a)]); };
-  async function busca() { try { const r = await fetch("agora.json?t=" + Math.floor(Date.now() / 6e4), { cache: "no-store" }), d = r.ok && await r.json(); if (vale(d) && d.em >= V.em) V = d; } catch {} leu = true; if (quieto.matches) poeVivo(performance.now()); }
+  async function busca() { try { const r = await fetch("agora.json?t=" + Math.floor(Date.now() / 6e4), { cache: "no-store" }), d = r.ok && await r.json(); if (vale(d) && d.em >= V.em) V = d; } catch {} leu = true; window.TORCIDA?.liga(V); if (quieto.matches) poeVivo(performance.now()); }
   function poeVivo(agora) {
     const f = alvo(); if (!comecou) { if (leu && (vendoV || quieto.matches)) { comecou = t1 = agora; dur = 2900; de = Math.max(V.t || 0, f - 2400); } } else if (agora > t1 + dur && Math.abs(f - mostra) > 90) { t1 = agora; dur = 1800; de = mostra; }
     const p = quieto.matches ? 1 : comecou ? KIT.eIO(KIT.prog(agora, t1, t1 + dur)) : 0; mostra = comecou && p < 1 ? de + (f - de) * p : f; const v = em(mostra);
@@ -430,7 +640,7 @@ window.CENAS = (() => {
     const na = naFrente(v), final = naFrente(em(f)), velho = !V.fim && Date.now() / 1000 - f > 2700, um = final.length === 1; secV.dataset.e = V.fim ? "fim" : velho ? "parou" : "vivo";
     liV.forEach((l, i) => { const b = l.firstChild, s = v[i].toFixed(1).replace(".", ",") + "%"; if (b.textContent !== s) { b.textContent = s; if (p === 1 && comecou && !quieto.matches) b.animate?.([{ transform: "scale(1.16)" }, { transform: "none" }], { duration: 320, easing: "ease-out" }); } l.className = na.includes(CARNES[i]) ? "v" : ""; });
     poe($("#selo"), V.fim ? "Resultado do dia 24" : velho ? "Última parcial" : "Ao vivo"); poe($("#hora"), V.fim ? "Brasil" : "Brasil, às " + new Date(mostra * 1000).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }));
-    poe($("#virou"), V.fim ? "Deu " + (um ? final[0] : "empate: " + junta(final)) : um ? NOME[final[0]] + " na frente" : "Empate técnico: " + junta(final));
+    poe($("#virou"), V.fim ? "Deu " + (um ? final[0] : "empate: " + junta(final)) : um ? NOME[final[0]] + " na frente" : "Empate técnico: " + junta(final)); window.TORCIDA?.placar(em(f), V, comecou && p === 1);
   }
   new IntersectionObserver(l => { vendoV = l[l.length - 1].isIntersecting; }, { threshold: .3 }).observe(cvV);
   setInterval(() => { if (!document.hidden && !V.fim) busca(); }, 6e4); document.addEventListener("visibilitychange", () => { if (!document.hidden && !V.fim) busca(); });
@@ -461,11 +671,14 @@ window.CENAS = (() => {
     u ? abre(u) : (fecha(), solta());
   });
   sel.addEventListener("change", () => sel.value ? abre(sel.value) : fecha()); $("#x").addEventListener("click", () => { fecha(); sel.focus({ preventScroll: true }); }); addEventListener("keydown", e => { if (e.key === "Escape") { fecha(); solta(); } });
-  if (matchMedia("(hover: hover) and (pointer: fine)").matches) for (const a of $$("#zap,a[href*='searchapi.io/']")) a.target = "_blank";
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches) for (const a of $$("#zap,a[href*='searchapi.io/']")) { a.target = "_blank"; a.rel = "noopener"; }
   $("#copiar").addEventListener("click", async () => {
     const t = elo(atual), b = $("#copiar"); let ok = false; try { await navigator.clipboard.writeText(t); ok = true; } catch { const a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.cssText = "position:fixed;top:0;opacity:0"; document.body.append(a); a.select(); a.setSelectionRange(0, 999); try { ok = document.execCommand("copy"); } catch {} a.remove(); b.focus({ preventScroll: true }); }
     if (ok) { b.textContent = "Copiado!"; setTimeout(() => { b.textContent = "Copiar link"; }, 1800); } else prompt("Copie o link:", t);
   });
+
+  /* ---------- quem vai comentar não quer a ficha na frente do chat ---------- */
+  document.addEventListener("click", e => { if (e.target.closest?.('a[href="#chat"]') && !largo.matches) fecha(); }, true); $("#chat")?.addEventListener("focusin", () => { if (!largo.matches) fecha(); });
 
   /* ---------- começo ---------- */
   new IntersectionObserver(l => { vendo = l[0].isIntersecting; }).observe(cvL); addEventListener("resize", () => { if (quieto.matches) parado(); if (atual && !largo.matches) document.body.style.paddingBottom = ficha.offsetHeight + "px"; else document.body.style.paddingBottom = ""; }); quieto.addEventListener?.("change", () => quieto.matches && parado());
