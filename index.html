@@ -32,13 +32,27 @@ button,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--sol);outline-offset:3px}
 
 .luta{border-bottom:5px solid #fff;box-shadow:0 5px 0 var(--tinta)}
-#luta{width:100%;height:min(66vw,300px)}
+#luta{width:100%;height:min(57vw,300px)}
 
-.mapa{padding:18px 8px 0;text-align:center}
-.mapa h2{display:inline-flex;align-items:center;gap:9px;padding:7px 18px 8px;border-radius:99px;border:3px solid var(--tinta);background:var(--verm);box-shadow:0 3px 0 var(--tinta);font-size:19px;line-height:1.2;font-weight:900;text-transform:uppercase}
-.mapa h2 i{width:10px;height:10px;border-radius:50%;background:#fff;animation:pisca 1.87s steps(1) infinite}
+.vivo{width:calc(100% - 20px);max-width:540px;margin:16px auto 0;padding:11px 8px 10px;border:4px solid #fff;border-radius:22px;background:var(--painel);box-shadow:0 0 0 4px var(--tinta),0 8px 0 var(--tinta);text-align:center}
+.selo{display:flex;align-items:center;justify-content:center;gap:9px;font-weight:700;font-variant-numeric:tabular-nums}
+.selo span{display:flex;align-items:center;gap:7px;padding:3px 12px 4px 10px;border-radius:99px;background:var(--verm);font-size:14px;text-transform:uppercase}
+.selo b{font-weight:900}
+.selo i{width:9px;height:9px;border-radius:50%;background:#fff;animation:pisca 1.87s steps(1) infinite}
 @keyframes pisca{55%{opacity:.25}}
-.sub{margin:9px 8px 0;font-weight:650;letter-spacing:-.01em;text-wrap:balance}
+.vivo:not([data-e=vivo]) .selo i{display:none}
+.vivo:not([data-e=vivo]) .selo span{padding-left:12px;background:#474E94}
+.vivo[data-e=fim] .selo span{background:var(--sol);color:var(--tinta)}
+.vivo h2{margin:6px 0 0;font-size:20px;line-height:1.2;font-weight:900;letter-spacing:-.025em;text-wrap:balance}
+#corrida{width:100%;height:clamp(112px,33vw,150px);margin-top:3px}
+#agora{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:5px;list-style:none;font-size:12.5px;line-height:1.3;font-weight:650;color:var(--suave)}
+#agora b{display:block;font-size:clamp(15px,4.85vw,19px);line-height:1.2;font-weight:900;letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:#fff}
+#agora .v,#agora .v b{color:var(--sol)}
+.nota{margin-top:5px;font-size:clamp(12px,3.6vw,14px);line-height:1.35;font-weight:600;text-wrap:balance}
+
+.mapa{padding:22px 8px 0;text-align:center}
+.mapa h2,.placar h2{font-size:21px;line-height:1.2;font-weight:900;letter-spacing:-.025em;text-align:center;text-wrap:balance}
+.sub{margin:4px 4px 0;font-size:15px;font-weight:600;letter-spacing:-.015em;color:var(--suave);text-wrap:balance}
 .escolha{display:block;position:relative;max-width:420px;margin:13px auto 0;padding:0 8px}
 .escolha select{appearance:none;-webkit-appearance:none;width:100%;min-height:54px;padding:0 48px 2px 20px;border:3px solid var(--tinta);border-radius:16px;background:var(--sol);box-shadow:0 4px 0 var(--tinta);color:var(--tinta);font-size:18px;font-weight:850;letter-spacing:-.01em;cursor:pointer;text-overflow:ellipsis}
 .escolha option{background:#fff;color:#111;font-weight:500}
@@ -61,15 +75,17 @@ button,select{font:inherit;color:inherit}
 @media (hover:hover){#ufs path:hover{stroke:#fff;stroke-width:5}}
 
 .placar{max-width:560px;margin:14px auto 0;padding:0 12px}
-.placar h2{margin:0 0 10px;font-size:18px;line-height:1.25;font-weight:850;letter-spacing:-.02em;text-align:center;text-wrap:balance}
+.placar h2{margin:0 0 11px}
 .placar ul,#col{list-style:none}
 .placar ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(3,auto);gap:8px}
-.placar button{display:flex;align-items:center;gap:8px;width:100%;min-height:56px;padding:3px 14px 3px 6px;border:0;border-radius:14px;background:rgba(255,255,255,.07);box-shadow:inset 6px 0 0 var(--c);text-align:left;font-weight:750;letter-spacing:-.015em;cursor:pointer}
+.placar button{display:flex;align-items:center;gap:8px;width:100%;min-height:62px;padding:5px 10px 6px 6px;border:0;border-radius:14px;background:rgba(255,255,255,.07);box-shadow:inset 6px 0 0 var(--c);text-align:left;font-weight:750;letter-spacing:-.015em;cursor:pointer}
 .placar li:last-child button{box-shadow:none;background:linear-gradient(135deg,#E8459A 25%,#F2AC12 0 50%,#E8459A 0 75%,#F2AC12 0) 0 0/6px 12px repeat-y,rgba(255,255,255,.07)}
 .placar button[aria-pressed=true]{background-color:rgba(255,255,255,.2)}
 .placar canvas,.placar .eq{flex:none;width:52px;height:50px;margin:0 -3px 0 3px}
 .placar .eq{display:grid;place-items:center;font-size:30px;font-weight:900;color:#fff}
-.placar b{margin-left:auto;font-size:26px;font-weight:900;color:var(--sol)}
+.placar .t{flex:1;min-width:0;line-height:1.2}
+.placar b{display:block;font-size:24px;line-height:1.05;font-weight:900;color:var(--sol)}
+.placar small{font-size:15px;font-weight:750;letter-spacing:-.015em;color:#fff}
 .placar b.z{color:#9A9FC9}
 
 #ficha{position:fixed;left:0;right:0;bottom:0;z-index:5;max-width:560px;margin:0 auto;border-radius:22px 22px 0 0;background:var(--painel);box-shadow:0 0 0 4px #fff,0 0 0 8px var(--tinta),0 -14px 50px rgba(0,0,0,.55);overflow:hidden;transform:translateY(108%);visibility:hidden;transition:transform .28s ease-in,visibility 0s .28s}
@@ -100,38 +116,58 @@ button,select{font:inherit;color:inherit}
 .tudo td b{color:var(--sol);font-weight:850}
 
 footer{max-width:560px;margin:14px auto 0;padding:18px 16px calc(34px + env(safe-area-inset-bottom));color:var(--suave);font-size:14px;line-height:1.5}
+footer p+p{margin-top:10px}
 footer a{color:#fff;font-weight:700;text-underline-offset:3px}
 footer .logo{display:inline-block;margin-top:12px;padding:8px 0}
 footer img{display:block;width:142px;height:auto}
 
 @media (min-width:900px),(min-width:640px) and (orientation:landscape){
-  main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);grid-template-rows:auto 1fr;column-gap:clamp(16px,3.5vw,52px);max-width:1220px;margin:0 auto;padding:clamp(12px,3vh,34px) clamp(12px,2.4vw,28px) 0}
-  .luta,#ficha{grid-column:1;grid-row:1;border:5px solid #fff;border-radius:24px;overflow:hidden;box-shadow:0 0 0 4px var(--tinta),0 9px 0 var(--tinta)}
-  #luta{height:100%;min-height:300px}
-  #ficha{position:relative;left:auto;right:auto;bottom:auto;z-index:2;width:100%;max-width:none;margin:0;transform:none;clip-path:circle(0 at 100% 45%);transition:clip-path .32s ease-in,visibility 0s .32s}
+  main{--alto:clamp(360px,49vh,490px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:start;column-gap:clamp(16px,3.5vw,52px);max-width:1220px;margin:0 auto;padding:clamp(12px,3vh,34px) clamp(12px,2.4vw,28px) 0}
+  .esq,#ficha{grid-column:1;grid-row:1;min-width:0}
+  .dir{grid-column:2;grid-row:1;min-width:0}
+  .luta,#ficha{height:var(--alto);border:5px solid #fff;border-radius:24px;overflow:hidden;box-shadow:0 0 0 4px var(--tinta),0 9px 0 var(--tinta)}
+  #luta{height:100%}
+  #ficha{position:relative;left:auto;right:auto;bottom:auto;z-index:2;display:flex;flex-direction:column;width:100%;max-width:none;margin:0;transform:none;clip-path:circle(0 at 100% 45%);transition:clip-path .32s ease-in,visibility 0s .32s}
   #ficha.on{clip-path:circle(150% at 100% 45%);transition:clip-path .55s ease-out}
-  #cena{height:auto;aspect-ratio:1.72;max-height:52vh;min-height:170px}
-  .mapa{grid-column:2;grid-row:1/3;padding-top:0}
-  #mapa{max-width:660px}
-  .placar{grid-column:1;grid-row:2;width:100%;max-width:none;margin-top:24px;padding:0}
+  #cena{flex:1;height:0;min-height:0}
+  .vivo{width:auto;max-width:none;margin:26px 0 0;padding:14px 14px 13px;border-width:5px;border-radius:24px}
+  .vivo h2{font-size:23px}
+  #corrida{height:clamp(150px,20vh,190px)}
+  #agora{font-size:clamp(12.5px,1.4vw,14px)}
+  #agora b{font-size:clamp(17px,2.1vw,24px)}
+  .mapa{padding-top:0}
+  .nota{font-size:15px}
+  #mapa{max-width:clamp(470px,58vh,660px)}
+  .placar{max-width:660px;padding:0}
+  .placar .t{display:flex;align-items:baseline;justify-content:space-between;padding-right:6px}
   .tudo,footer{max-width:1220px;padding-left:clamp(12px,2.4vw,28px);padding-right:clamp(12px,2.4vw,28px)}
   .tudo table{max-width:760px}
   footer p{max-width:760px}
 }
 @media (max-width:374px){.acoes{gap:6px;padding-left:10px;padding-right:10px}.acoes>*{padding:0 8px;font-size:14px}}
-@media (max-width:359px){#cena{height:46vw}#col{min-height:92px;padding-top:4px}.acoes>*{padding:0 5px;font-size:13px}#nomes text{font-size:38px}.placar button{gap:4px;padding-right:9px;font-size:15px}.placar canvas,.placar .eq{width:38px;height:37px}}
+@media (max-width:359px){#cena{height:46vw}#col{min-height:92px;padding-top:4px}.acoes>*{padding:0 5px;font-size:13px}#nomes text{font-size:38px}.placar button{gap:5px;padding-right:4px;font-size:15px}.placar canvas,.placar .eq{width:40px;height:39px}.placar small{font-size:13.5px}}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main>
+  <div class="esq">
   <header class="luta">
     <h1 class="leitor">Pernil ou chester? Seu estado já escolheu</h1>
     <canvas id="luta" aria-hidden="true"></canvas>
   </header>
+  <section class="vivo" data-e="vivo" aria-labelledby="virou">
+    <p class="selo"><span><i></i><b id="selo">Ao vivo</b></span><time id="hora">Brasil</time></p>
+    <h2 id="virou">Chester na frente</h2>
+    <canvas id="corrida" aria-hidden="true"></canvas>
+    <ul id="agora"><li><b>24,6%</b>Pernil</li><li class=v><b>27,7%</b>Chester</li><li><b>17,3%</b>Peru</li><li><b>19,4%</b>Bacalhau</li><li><b>11,0%</b>Tender</li></ul>
+    <p class="nota" id="nota">das buscas no Google por estas cinco carnes</p>
+  </section>
+  </div>
+  <div class="dir">
   <section class="mapa">
-    <h2><i></i>Apuração da ceia</h2>
-    <p class="sub">A carne de ceia mais buscada no Google, de 17 a 24/12</p>
+    <h2>Quem ganhou em cada estado</h2>
+    <p class="sub">A carne mais buscada no Google, de 17 a 24/12</p>
     <label class="escolha"><span class="leitor">Escolha o seu estado</span>
       <select id="uf"><option value="">Escolha o seu estado</option><option value="AC">Acre</option><option value="AL">Alagoas</option><option value="AP">Amapá</option><option value="AM">Amazonas</option><option value="BA">Bahia</option><option value="CE">Ceará</option><option value="DF">Distrito Federal</option><option value="ES">Espírito Santo</option><option value="GO">Goiás</option><option value="MA">Maranhão</option><option value="MT">Mato Grosso</option><option value="MS">Mato Grosso do Sul</option><option value="MG">Minas Gerais</option><option value="PA">Pará</option><option value="PB">Paraíba</option><option value="PR">Paraná</option><option value="PE">Pernambuco</option><option value="PI">Piauí</option><option value="RJ">Rio de Janeiro</option><option value="RN">Rio Grande do Norte</option><option value="RS">Rio Grande do Sul</option><option value="RO">Rondônia</option><option value="RR">Roraima</option><option value="SC">Santa Catarina</option><option value="SP">São Paulo</option><option value="SE">Sergipe</option><option value="TO">Tocantins</option></select>
       <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M3 4l7 8 7-8" fill="none" stroke="#1A0F2E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></label>
@@ -140,8 +176,9 @@ footer img{display:block;width:142px;height:auto}
   </section>
   <section class="placar" aria-labelledby="quantos">
     <h2 id="quantos">Quantos estados cada carne ganhou</h2>
-    <ul><li><button type="button" data-k="pernil" aria-pressed="false" style="--c:#E8459A"><canvas data-k="pernil" aria-hidden="true"></canvas>Pernil<b>8</b></button></li><li><button type="button" data-k="chester" aria-pressed="false" style="--c:#F2AC12"><canvas data-k="chester" aria-hidden="true"></canvas>Chester<b>7</b></button></li><li><button type="button" data-k="peru" aria-pressed="false" style="--c:#0F8A43"><canvas data-k="peru" aria-hidden="true"></canvas>Peru<b>3</b></button></li><li><button type="button" data-k="bacalhau" aria-pressed="false" style="--c:#3C8DFF"><canvas data-k="bacalhau" aria-hidden="true"></canvas>Bacalhau<b>1</b></button></li><li><button type="button" data-k="tender" aria-pressed="false" style="--c:#8E93B5"><canvas data-k="tender" aria-hidden="true"></canvas>Tender<b class=z>0</b></button></li><li><button type="button" data-k="empate" aria-pressed="false"><span class="eq" aria-hidden="true">=</span>Empate<b>8</b></button></li></ul>
+    <ul><li><button type="button" data-k="pernil" aria-pressed="false" style="--c:#E8459A"><canvas data-k="pernil" aria-hidden="true"></canvas><span class="t">Pernil<b>8 <small>estados</small></b></span></button></li><li><button type="button" data-k="chester" aria-pressed="false" style="--c:#F2AC12"><canvas data-k="chester" aria-hidden="true"></canvas><span class="t">Chester<b>7 <small>estados</small></b></span></button></li><li><button type="button" data-k="peru" aria-pressed="false" style="--c:#0F8A43"><canvas data-k="peru" aria-hidden="true"></canvas><span class="t">Peru<b>3 <small>estados</small></b></span></button></li><li><button type="button" data-k="bacalhau" aria-pressed="false" style="--c:#3C8DFF"><canvas data-k="bacalhau" aria-hidden="true"></canvas><span class="t">Bacalhau<b>1 <small>estado</small></b></span></button></li><li><button type="button" data-k="tender" aria-pressed="false" style="--c:#8E93B5"><canvas data-k="tender" aria-hidden="true"></canvas><span class="t">Tender<b class=z>0 <small>estados</small></b></span></button></li><li><button type="button" data-k="empate" aria-pressed="false"><span class="eq" aria-hidden="true">=</span><span class="t">Empate<b>8 <small>estados</small></b></span></button></li></ul>
   </section>
+  </div>
   <section id="ficha" aria-label="Resultado do estado">
     <canvas id="cena" aria-hidden="true"></canvas>
     <p class="leitor" id="fala" aria-live="polite"></p>
@@ -158,10 +195,11 @@ footer img{display:block;width:142px;height:auto}
   </table>
 </details>
 <footer>
-  <p>Dados do Google Trends, categoria Comida e bebida, de 17 a 24 de dezembro de 2026. São a média de 8 coletas feitas na manhã do dia 24 com a <a href="https://www.searchapi.io/docs/google-trends?utm_source=mapa-da-ceia&amp;utm_medium=referral&amp;utm_campaign=2026-12-24-mapa-da-ceia&amp;utm_content=fonte">API da SearchApi</a>. A conta compara só estas cinco carnes e mede busca, que nem sempre é o que vai para a mesa. Empate é quando a diferença fica em até 3 pontos. Mapa: IBGE.</p>
+  <p>Dados do Google Trends, categoria Comida e bebida, coletados com a <a href="https://www.searchapi.io/docs/google-trends?utm_source=mapa-da-ceia&amp;utm_medium=referral&amp;utm_campaign=2026-12-24-mapa-da-ceia&amp;utm_content=fonte">API da SearchApi</a>. A conta compara só estas cinco carnes. O Google informa a proporção das buscas, não a quantidade, e busca nem sempre é o que vai para a mesa. Empate é quando a diferença fica em até 3 pontos.</p>
+  <p>Mapa dos estados: de 17 a 24 de dezembro de 2026, média de 8 coletas feitas na manhã do dia 24. Placar do Brasil: média de 15 minutos, com cerca de 15 minutos de atraso, até o fim do dia 24. Desenho do mapa: IBGE.</p>
   <a class="logo" href="https://www.searchapi.io/?utm_source=mapa-da-ceia&amp;utm_medium=referral&amp;utm_campaign=2026-12-24-mapa-da-ceia&amp;utm_content=logo"><img src="logo.svg" alt="SearchApi" width="170" height="35"></a>
 </footer>
-<script id="dados" type="application/json">{"url":"https://gabsferreira.github.io/mapa-da-ceia","uf":{"RO":{"n":"Rondônia","em":"Em","g":["pernil"],"m":{"pernil":35.5,"chester":21.2,"peru":24.8,"bacalhau":14.5,"tender":4},"b":[224.0,819.0,402.7,968.8]},"AC":{"n":"Acre","em":"No","g":["pernil","peru"],"m":{"pernil":34.6,"chester":27.8,"peru":32,"bacalhau":5.6,"tender":0},"b":[41.5,796.4,228.6,902.0]},"AM":{"n":"Amazonas","em":"No","g":["chester","peru","bacalhau"],"m":{"pernil":22,"chester":26,"peru":24,"bacalhau":24,"tender":4},"b":[46.3,551.3,496.2,867.3]},"RR":{"n":"Roraima","em":"Em","g":["peru"],"m":{"pernil":24.8,"chester":23.5,"peru":32.4,"bacalhau":19.4,"tender":0},"b":[274.5,472.0,425.1,651.5]},"PA":{"n":"Pará","em":"No","g":["peru"],"m":{"pernil":22,"chester":19.9,"peru":30.1,"bacalhau":24,"tender":4},"b":[425.1,542.3,751.2,867.9]},"AP":{"n":"Amapá","em":"No","g":["pernil","peru"],"m":{"pernil":32.2,"chester":17.5,"peru":32.2,"bacalhau":18,"tender":0},"b":[527.3,492.0,654.3,642.5]},"TO":{"n":"Tocantins","em":"No","g":["pernil"],"m":{"pernil":44.4,"chester":26,"peru":16.5,"bacalhau":10.2,"tender":2.9},"b":[632.3,745.5,760.5,962.9]},"MA":{"n":"Maranhão","em":"No","g":["pernil","chester","peru"],"m":{"pernil":28.9,"chester":28,"peru":28,"bacalhau":11.1,"tender":4},"b":[682.8,637.7,859.7,878.6]},"PI":{"n":"Piauí","em":"No","g":["peru"],"m":{"pernil":26.9,"chester":21,"peru":39.4,"bacalhau":10,"tender":2.8},"b":[752.1,682.3,895.9,896.4]},"CE":{"n":"Ceará","em":"No","g":["chester"],"m":{"pernil":28.2,"chester":37,"peru":24,"bacalhau":7,"tender":3.8},"b":[869.4,683.0,975.1,815.6]},"RN":{"n":"Rio Grande do Norte","em":"No","g":["chester"],"m":{"pernil":22.6,"chester":39,"peru":21.8,"bacalhau":13.6,"tender":3},"b":[941.3,736.7,1033.2,792.8]},"PB":{"n":"Paraíba","em":"Na","g":["chester"],"m":{"pernil":21,"chester":32.2,"peru":21,"bacalhau":22,"tender":3.8},"b":[936.7,768.0,1037.6,827.6]},"PE":{"n":"Pernambuco","em":"Em","g":["chester","bacalhau"],"m":{"pernil":18.2,"chester":31.8,"peru":14,"bacalhau":30,"tender":6},"b":[870.8,800.6,1037.2,858.5]},"AL":{"n":"Alagoas","em":"Em","g":["chester"],"m":{"pernil":21.8,"chester":31,"peru":19.2,"bacalhau":23,"tender":5},"b":[950.1,841.2,1028.5,885.1]},"SE":{"n":"Sergipe","em":"Em","g":["chester"],"m":{"pernil":22.2,"chester":32,"peru":21,"bacalhau":19,"tender":5.8},"b":[950.1,859.3,996.9,913.0]},"BA":{"n":"Bahia","em":"Na","g":["chester","pernil"],"m":{"pernil":26,"chester":28.2,"peru":20.5,"bacalhau":20.2,"tender":5},"b":[738.2,833.6,972.9,1090.4]},"MG":{"n":"Minas Gerais","em":"Em","g":["pernil"],"m":{"pernil":44.9,"chester":22.1,"peru":14,"bacalhau":14,"tender":5},"b":[624.6,983.3,909.0,1210.5]},"ES":{"n":"Espírito Santo","em":"No","g":["pernil"],"m":{"pernil":30,"chester":26,"peru":12,"bacalhau":24,"tender":8},"b":[857.7,1078.8,913.8,1168.0]},"RJ":{"n":"Rio de Janeiro","em":"No","g":["bacalhau"],"m":{"pernil":20,"chester":17.6,"peru":6,"bacalhau":49.9,"tender":6.5},"b":[781.1,1154.0,880.9,1222.1]},"SP":{"n":"São Paulo","em":"Em","g":["pernil"],"m":{"pernil":37.8,"chester":21,"peru":14,"bacalhau":15,"tender":12.2},"b":[572.2,1128.2,799.5,1273.0]},"PR":{"n":"Paraná","em":"No","g":["pernil","chester"],"m":{"pernil":30,"chester":29,"peru":17,"bacalhau":13,"tender":11},"b":[533.8,1199.8,701.4,1309.9]},"SC":{"n":"Santa Catarina","em":"Em","g":["chester"],"m":{"pernil":20.4,"chester":36,"peru":20.6,"bacalhau":14,"tender":9},"b":[553.7,1290.5,692.5,1379.0]},"RS":{"n":"Rio Grande do Sul","em":"No","g":["chester"],"m":{"pernil":15,"chester":39.9,"peru":27.4,"bacalhau":10.8,"tender":7},"b":[458.2,1319.5,658.7,1493.9]},"MS":{"n":"Mato Grosso do Sul","em":"Em","g":["pernil"],"m":{"pernil":32,"chester":23,"peru":20,"bacalhau":16,"tender":9},"b":[443.6,1059.9,627.7,1240.5]},"MT":{"n":"Mato Grosso","em":"Em","g":["pernil"],"m":{"pernil":33,"chester":25.9,"peru":17.8,"bacalhau":17.4,"tender":6},"b":[355.7,802.7,645.5,1082.6]},"GO":{"n":"Goiás","em":"Em","g":["pernil"],"m":{"pernil":45,"chester":24.1,"peru":13,"bacalhau":12.9,"tender":5},"b":[568.6,934.8,755.2,1120.8]},"DF":{"n":"Distrito Federal","em":"No","g":["pernil","chester"],"m":{"pernil":30,"chester":28,"peru":13,"bacalhau":20,"tender":9},"b":[694.8,1016.1,719.6,1030.5]}}}</script>
+<script id="dados" type="application/json">{"url":"https://gabsferreira.github.io/mapa-da-ceia","uf":{"RO":{"n":"Rondônia","em":"Em","g":["pernil"],"m":{"pernil":35.5,"chester":21.2,"peru":24.8,"bacalhau":14.5,"tender":4},"b":[224.0,819.0,402.7,968.8]},"AC":{"n":"Acre","em":"No","g":["pernil","peru"],"m":{"pernil":34.6,"chester":27.8,"peru":32,"bacalhau":5.6,"tender":0},"b":[41.5,796.4,228.6,902.0]},"AM":{"n":"Amazonas","em":"No","g":["chester","peru","bacalhau"],"m":{"pernil":22,"chester":26,"peru":24,"bacalhau":24,"tender":4},"b":[46.3,551.3,496.2,867.3]},"RR":{"n":"Roraima","em":"Em","g":["peru"],"m":{"pernil":24.8,"chester":23.5,"peru":32.4,"bacalhau":19.4,"tender":0},"b":[274.5,472.0,425.1,651.5]},"PA":{"n":"Pará","em":"No","g":["peru"],"m":{"pernil":22,"chester":19.9,"peru":30.1,"bacalhau":24,"tender":4},"b":[425.1,542.3,751.2,867.9]},"AP":{"n":"Amapá","em":"No","g":["pernil","peru"],"m":{"pernil":32.2,"chester":17.5,"peru":32.2,"bacalhau":18,"tender":0},"b":[527.3,492.0,654.3,642.5]},"TO":{"n":"Tocantins","em":"No","g":["pernil"],"m":{"pernil":44.4,"chester":26,"peru":16.5,"bacalhau":10.2,"tender":2.9},"b":[632.3,745.5,760.5,962.9]},"MA":{"n":"Maranhão","em":"No","g":["pernil","chester","peru"],"m":{"pernil":28.9,"chester":28,"peru":28,"bacalhau":11.1,"tender":4},"b":[682.8,637.7,859.7,878.6]},"PI":{"n":"Piauí","em":"No","g":["peru"],"m":{"pernil":26.9,"chester":21,"peru":39.4,"bacalhau":10,"tender":2.8},"b":[752.1,682.3,895.9,896.4]},"CE":{"n":"Ceará","em":"No","g":["chester"],"m":{"pernil":28.2,"chester":37,"peru":24,"bacalhau":7,"tender":3.8},"b":[869.4,683.0,975.1,815.6]},"RN":{"n":"Rio Grande do Norte","em":"No","g":["chester"],"m":{"pernil":22.6,"chester":39,"peru":21.8,"bacalhau":13.6,"tender":3},"b":[941.3,736.7,1033.2,792.8]},"PB":{"n":"Paraíba","em":"Na","g":["chester"],"m":{"pernil":21,"chester":32.2,"peru":21,"bacalhau":22,"tender":3.8},"b":[936.7,768.0,1037.6,827.6]},"PE":{"n":"Pernambuco","em":"Em","g":["chester","bacalhau"],"m":{"pernil":18.2,"chester":31.8,"peru":14,"bacalhau":30,"tender":6},"b":[870.8,800.6,1037.2,858.5]},"AL":{"n":"Alagoas","em":"Em","g":["chester"],"m":{"pernil":21.8,"chester":31,"peru":19.2,"bacalhau":23,"tender":5},"b":[950.1,841.2,1028.5,885.1]},"SE":{"n":"Sergipe","em":"Em","g":["chester"],"m":{"pernil":22.2,"chester":32,"peru":21,"bacalhau":19,"tender":5.8},"b":[950.1,859.3,996.9,913.0]},"BA":{"n":"Bahia","em":"Na","g":["chester","pernil"],"m":{"pernil":26,"chester":28.2,"peru":20.5,"bacalhau":20.2,"tender":5},"b":[738.2,833.6,972.9,1090.4]},"MG":{"n":"Minas Gerais","em":"Em","g":["pernil"],"m":{"pernil":44.9,"chester":22.1,"peru":14,"bacalhau":14,"tender":5},"b":[624.6,983.3,909.0,1210.5]},"ES":{"n":"Espírito Santo","em":"No","g":["pernil"],"m":{"pernil":30,"chester":26,"peru":12,"bacalhau":24,"tender":8},"b":[857.7,1078.8,913.8,1168.0]},"RJ":{"n":"Rio de Janeiro","em":"No","g":["bacalhau"],"m":{"pernil":20,"chester":17.6,"peru":6,"bacalhau":49.9,"tender":6.5},"b":[781.1,1154.0,880.9,1222.1]},"SP":{"n":"São Paulo","em":"Em","g":["pernil"],"m":{"pernil":37.8,"chester":21,"peru":14,"bacalhau":15,"tender":12.2},"b":[572.2,1128.2,799.5,1273.0]},"PR":{"n":"Paraná","em":"No","g":["pernil","chester"],"m":{"pernil":30,"chester":29,"peru":17,"bacalhau":13,"tender":11},"b":[533.8,1199.8,701.4,1309.9]},"SC":{"n":"Santa Catarina","em":"Em","g":["chester"],"m":{"pernil":20.4,"chester":36,"peru":20.6,"bacalhau":14,"tender":9},"b":[553.7,1290.5,692.5,1379.0]},"RS":{"n":"Rio Grande do Sul","em":"No","g":["chester"],"m":{"pernil":15,"chester":39.9,"peru":27.4,"bacalhau":10.8,"tender":7},"b":[458.2,1319.5,658.7,1493.9]},"MS":{"n":"Mato Grosso do Sul","em":"Em","g":["pernil"],"m":{"pernil":32,"chester":23,"peru":20,"bacalhau":16,"tender":9},"b":[443.6,1059.9,627.7,1240.5]},"MT":{"n":"Mato Grosso","em":"Em","g":["pernil"],"m":{"pernil":33,"chester":25.9,"peru":17.8,"bacalhau":17.4,"tender":6},"b":[355.7,802.7,645.5,1082.6]},"GO":{"n":"Goiás","em":"Em","g":["pernil"],"m":{"pernil":45,"chester":24.1,"peru":13,"bacalhau":12.9,"tender":5},"b":[568.6,934.8,755.2,1120.8]},"DF":{"n":"Distrito Federal","em":"No","g":["pernil","chester"],"m":{"pernil":30,"chester":28,"peru":13,"bacalhau":20,"tender":9},"b":[694.8,1016.1,719.6,1030.5]}},"vivo":{"c":["pernil","chester","peru","bacalhau","tender"],"t":1798127460,"v":[[250,251,156,200,143],[244,258,157,200,141],[239,258,158,198,147],[240,256,162,198,144],[245,259,166,198,132],[241,262,171,197,129],[246,258,164,196,136],[252,255,173,194,126],[256,257,167,195,125],[256,256,172,196,120],[262,259,160,189,130],[257,263,163,187,130],[258,255,164,188,135],[259,259,164,190,128],[256,261,164,192,127],[252,264,159,197,128],[255,262,158,199,126],[257,268,155,201,119],[258,269,156,200,117],[257,270,152,197,124],[253,277,149,198,123],[248,278,153,198,123],[246,277,154,200,123],[250,273,152,198,127],[256,274,150,195,125],[252,273,159,200,116],[257,271,157,201,114],[254,279,159,197,111],[260,297,141,205,97],[260,301,144,200,95],[257,297,159,194,93],[258,294,158,197,93],[255,289,170,194,92],[252,290,171,192,95],[253,281,176,193,97],[260,277,178,197,88],[267,274,181,190,88],[262,271,182,188,97],[260,275,180,187,98],[246,279,165,202,108],[238,276,172,200,114],[238,279,172,199,112],[243,280,174,192,111],[246,274,177,191,112],[246,277,173,194,110]],"em":1798130297}}</script>
 <script>/* Contas e letras usadas pelos desenhos (o mesmo kit do vídeo, só com o que a página usa). */
 for (const P of [CanvasRenderingContext2D, Path2D]) if (!P.prototype.roundRect) P.prototype.roundRect = function (x, y, w, h, r) { r = Math.min(+r || 0, w / 2, h / 2); this.moveTo(x + r, y); this.arcTo(x + w, y, x + w, y + h, r); this.arcTo(x + w, y + h, x, y + h, r); this.arcTo(x, y + h, x, y, r); this.arcTo(x, y, x + w, y, r); this.closePath(); };
 window.KIT = (() => {
@@ -289,6 +327,18 @@ window.CENAS = (() => {
     gente(g, k, x, y + dy * s + j.y, s * t, { braco: v, passo: v, sx: j.sx, sy: j.sy, rot: .05 * v, ...o });
   }
 
+  /* o Brasil agora: cada carne dança em cima da própria barra. v: pontos de cada uma, sobe: 0 a 1 na entrada */
+  const CHAO = { pernil: 364, chester: 368, peru: 328, bacalhau: 262, tender: 310 };
+  function corrida(g, w, h, v, b, sobe) {
+    const ks = Object.keys(COR), c = w / ks.length, s = Math.min(c * .98 / 770, h * .5 / 740), chao = h - 3, max = chao - 768 * s, topo = Math.max(30, ...v), pior = v.indexOf(Math.min(...v)); g.clearRect(0, 0, w, h);
+    ks.forEach((k, i) => {
+      const x = c * (i + .5), l = c * .74 / 2, a = v[i] / topo * max * sobe, y = chao - a, r = Math.max(0, Math.min(c * .1, a)); g.beginPath(); g.moveTo(x - l, chao); g.lineTo(x - l, y + r); g.quadraticCurveTo(x - l, y, x - l + r, y); g.lineTo(x + l - r, y); g.quadraticCurveTo(x + l, y, x + l, y + r); g.lineTo(x + l, chao);
+      if (a > 0) { g.lineJoin = "round"; g.lineWidth = 6; g.strokeStyle = TINTA; g.stroke(); g.fillStyle = COR[k]; g.fill(); g.save(); g.clip(); g.fillStyle = CLA[k]; g.fillRect(x - l, y, l * .5, a); g.fillStyle = hex(ESC[k], .55); g.fillRect(x + l * .72, y, l, a); g.restore(); }
+      boneco(g, k, x, y - CHAO[k] * s, s, b + i * .5, i === pior ? { triste: 1, boca: "triste" } : { boca: "riso" });
+    });
+    g.fillStyle = "#fff"; g.fillRect(0, chao, w, 3);
+  }
+
   /* o resultado de um estado. E: { n: nome, g: carnes na frente, m: médias, d: contorno, b: caixa do contorno } */
   function estado(g, w, h, E, x, b) {
     const emp = E.g.length > 1, k = E.g[0], n = E.g.length, px = w * .775, py = h * .5, tx = w * .295, lw = w * .53;
@@ -318,10 +368,10 @@ window.CENAS = (() => {
     const p = i => 1 + .06 * some(frac(b * .5 + i * .5) * 8), r = tp * .54; if (alto) pilula(g, "Seu estado já escolheu", meio, h * .925, Math.min(h * .055, w * .058)); bloco(g, "PERNIL", meio * .46, ty, tp, { sc: p(0), rot: -.02 }); bloco(g, "CHESTER?", w - meio * .455, ty, tp, { sc: p(1), rot: -.02 });
     g.fillStyle = TINTA; g.beginPath(); g.arc(meio, ty + r * .1, r * 1.09, 0, TAU); g.fill(); g.fillStyle = "#fff"; g.beginPath(); g.arc(meio, ty, r, 0, TAU); g.fill(); g.lineWidth = r * .16; g.strokeStyle = TINTA; g.stroke(); texto(g, "ou", meio, ty - r * .06, tp * .56, { w: 900, cor: TINTA, ls: -.03 });
   }
-  return { estado, luta, boneco, pilula, COR, ESC, CLA, NOME, TINTA, SOL };
+  return { estado, luta, corrida, boneco, pilula, COR, ESC, CLA, NOME, TINTA, SOL };
 })();
 
-/* Liga o mapa, a lista de estados, a ficha do estado, o placar e os botões de mandar. */
+/* Liga o placar ao vivo, o mapa, a lista de estados, a ficha do estado, a contagem de estados e os botões de mandar. */
 (async () => {
   const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)], D = JSON.parse($("#dados").textContent), BAT = 14000 / 30, quieto = matchMedia("(prefers-reduced-motion: reduce)"), largo = matchMedia("(min-width: 900px), (min-width: 640px) and (orientation: landscape)");
   const svg = $("#mapa svg"), ufs = $("#ufs"), ficha = $("#ficha"), sel = $("#uf"), cvL = $("#luta"), cvC = $("#cena"), { NOME, COR } = CENAS, CARNES = Object.keys(NOME), E = {};
@@ -331,15 +381,37 @@ window.CENAS = (() => {
   /* ---------- desenho ---------- */
   function tela(cv, f) { const w = cv.clientWidth, h = cv.clientHeight, k = Math.min(2.5, window.devicePixelRatio || 1); if (!w || !h) return; const W = Math.round(w * k), H = Math.round(h * k); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } const g = cv.getContext("2d"); g.setTransform(W / w, 0, 0, H / h, 0, 0); f(g, w, h); }
   const poeLuta = t => tela(cvL, (g, w, h) => CENAS.luta(g, w, h, t)), poeCena = (x, b) => atual && tela(cvC, (g, w, h) => CENAS.estado(g, w, h, E[atual], x, b));
-  function parado() { poeLuta(1.05); poeCena(99, 2.3); }
-  let ultimo = 0; function roda(agora) {
-    requestAnimationFrame(roda); if (quieto.matches || document.hidden || agora - ultimo < 30) return; ultimo = agora;
+  function parado() { poeLuta(1.05); poeCena(99, 2.3); poeVivo(performance.now()); }
+  let uV = 0, uL = 0; function roda(agora) {   // um desenho pesado por quadro: em celular lento a luta e o placar se revezam
+    requestAnimationFrame(roda); if (quieto.matches || document.hidden) return; const a = agora - uV, b = agora - uL; if (vendoV && a >= 30 && a >= b) { uV = agora; return poeVivo(agora); } if (b < 30) return; uL = agora;
     if (vendo && !(atual && largo.matches)) poeLuta(agora / BAT); if (atual) { const x = Math.max(0, agora - t0) / BAT; poeCena(x, 2 + x); }
   }
   for (const c of $$(".placar canvas")) tela(c, (g, w, h) => CENAS.boneco(g, c.dataset.k, w / 2, h / 2, h / 720, c.dataset.k === "bacalhau" ? 1 : .5, c.dataset.k === "tender" ? { triste: 1, boca: "triste", braco: undefined } : { boca: "riso" }));
 
+  /* ---------- o Brasil agora ----------
+     agora.json ganha minutos novos a cada 10 minutos. A página anda um minuto por minuto, 15 atrás do relógio, e nunca para enquanto chegar dado.
+     V: { c: carnes, t: segundo do primeiro minuto, v: [décimos de ponto de cada carne, por minuto], em: hora da coleta, fim: 1 quando é o resultado do dia } */
+  const junta = l => l.length < 2 ? l[0] : l.slice(0, -1).join(", ") + " e " + l[l.length - 1], ATRASO = 900, cvV = $("#corrida"), secV = $(".vivo"), liV = $$("#agora li"), poe = (e, s) => { if (e.textContent !== s) e.textContent = s; };
+  let V = D.vivo, vendoV = false, leu = false, comecou = 0, t1 = 0, dur = 0, de = 0, mostra = 0;
+  const vale = d => d && Array.isArray(d.v) && d.v.length > 0 && String(d.c) === String(CARNES) && d.v.every(l => l.length === 5 && l.every(Number.isFinite)) && (d.fim || d.t > 17e8);
+  const alvo = () => V.fim ? 0 : Math.max(V.t, Math.min(Date.now() / 1000 - ATRASO, V.t + 60 * (V.v.length - 1)));
+  const em = s => { const n = V.v.length - 1, x = V.fim ? n : KIT.cl((s - V.t) / 60, 0, n), i = Math.floor(x), a = V.v[i], b = V.v[Math.min(n, i + 1)]; return a.map((q, j) => (q + (b[j] - q) * (x - i)) / 10); };
+  const naFrente = v => { const r = v.map(x => Math.round(x * 10)), t = Math.max(...r); return CARNES.filter((_, i) => t - r[i] <= 30).sort((a, b) => r[CARNES.indexOf(b)] - r[CARNES.indexOf(a)]); };
+  async function busca() { try { const r = await fetch("agora.json?t=" + Math.floor(Date.now() / 6e4), { cache: "no-store" }), d = r.ok && await r.json(); if (vale(d) && d.em >= V.em) V = d; } catch {} leu = true; if (quieto.matches) poeVivo(performance.now()); }
+  function poeVivo(agora) {
+    const f = alvo(); if (!comecou) { if (leu && (vendoV || quieto.matches)) { comecou = t1 = agora; dur = 2900; de = Math.max(V.t || 0, f - 2400); } } else if (agora > t1 + dur && Math.abs(f - mostra) > 90) { t1 = agora; dur = 1800; de = mostra; }
+    const p = quieto.matches ? 1 : comecou ? KIT.eIO(KIT.prog(agora, t1, t1 + dur)) : 0; mostra = comecou && p < 1 ? de + (f - de) * p : f; const v = em(mostra);
+    tela(cvV, (g, w, h) => CENAS.corrida(g, w, h, v, quieto.matches ? 1.5 : agora / BAT, quieto.matches ? 1 : comecou ? KIT.mola(KIT.prog(agora, comecou, comecou + 750), 1.1) : 0));
+    const na = naFrente(v), final = naFrente(em(f)), velho = !V.fim && Date.now() / 1000 - f > 2700, um = final.length === 1; secV.dataset.e = V.fim ? "fim" : velho ? "parou" : "vivo";
+    liV.forEach((l, i) => { const b = l.firstChild, s = v[i].toFixed(1).replace(".", ",") + "%"; if (b.textContent !== s) { b.textContent = s; if (p === 1 && comecou && !quieto.matches) b.animate?.([{ transform: "scale(1.16)" }, { transform: "none" }], { duration: 320, easing: "ease-out" }); } l.className = na.includes(CARNES[i]) ? "v" : ""; });
+    poe($("#selo"), V.fim ? "Resultado do dia 24" : velho ? "Última parcial" : "Ao vivo"); poe($("#hora"), V.fim ? "Brasil" : "Brasil, às " + new Date(mostra * 1000).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }));
+    poe($("#virou"), V.fim ? "Deu " + (um ? final[0] : "empate: " + junta(final)) : um ? NOME[final[0]] + " na frente" : "Empate técnico: " + junta(final));
+  }
+  new IntersectionObserver(l => { vendoV = l[l.length - 1].isIntersecting; }, { threshold: .3 }).observe(cvV);
+  setInterval(() => { if (!document.hidden && !V.fim) busca(); }, 6e4); document.addEventListener("visibilitychange", () => { if (!document.hidden && !V.fim) busca(); });
+
   /* ---------- a ficha ---------- */
-  const junta = l => l.length < 2 ? l[0] : l.slice(0, -1).join(", ") + " e " + l[l.length - 1], pct = (e, c) => Math.round(e.m[c]) + "%";
+  const pct = (e, c) => Math.round(e.m[c]) + "%";
   const deu = (e, onde) => e.g.length > 1 ? `${e.em} ${e.n} deu empate: ${junta(e.g.map(c => `${c} ${pct(e, c)}`))} das buscas${onde}` : `${e.em} ${e.n} deu ${e.g[0]}, com ${pct(e, e.g[0])} das buscas${onde}`;
   const colunas = e => { $("#col").innerHTML = CARNES.map(c => `<li class="${e && e.g.includes(c) ? "v" : ""}" style="--v:${e ? e.m[c] : 0};--c:${COR[c]}"><b>${e ? pct(e, c) : "0%"}</b><i></i><span>${NOME[c]}</span></li>`).join(""); }; colunas();
   const elo = u => D.url + "/" + u.toLowerCase() + "/";
@@ -373,7 +445,7 @@ window.CENAS = (() => {
   /* ---------- começo ---------- */
   new IntersectionObserver(l => { vendo = l[0].isIntersecting; }).observe(cvL); addEventListener("resize", () => { if (quieto.matches) parado(); if (atual && !largo.matches) document.body.style.paddingBottom = ficha.offsetHeight + "px"; else document.body.style.paddingBottom = ""; }); quieto.addEventListener?.("change", () => quieto.matches && parado());
   const daBarra = () => location.hash.slice(1, 3).toUpperCase(); addEventListener("hashchange", () => { const u = daBarra(); E[u] ? abre(u) : fecha(); });
-  parado(); try { await Promise.all([900, 850, 800].map(w => document.fonts.load(w + " 40px Inter", "aãçéíÇÃÍ%?"))); } catch {} KIT.limpa(); parado(); requestAnimationFrame(roda); if (E[daBarra()]) setTimeout(() => abre(daBarra()), quieto.matches ? 0 : 450); document.documentElement.dataset.pronto = "1";
+  setTimeout(() => { leu = true; }, 2500); busca(); parado(); try { await Promise.all([900, 850, 800].map(w => document.fonts.load(w + " 40px Inter", "aãçéíÇÃÍ%?"))); } catch {} KIT.limpa(); parado(); requestAnimationFrame(roda); if (E[daBarra()]) setTimeout(() => abre(daBarra()), quieto.matches ? 0 : 450); document.documentElement.dataset.pronto = "1";
 })();
 </script>
 </body>
